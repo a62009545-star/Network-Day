@@ -1632,6 +1632,21 @@ function togglePanel(force) {
   if (doc.settings.follow && bs.length) camTo(focusTarget(bs, ui.panelOpen), 750 * speed());
   renderPresentUi();
 }
+/** Go fullscreen as part of the same click / key press (browsers only allow it from a user gesture). */
+let fsWarned = false;
+function enterFullscreen() {
+  const el = document.documentElement;
+  if (document.fullscreenElement || !el.requestFullscreen) return;
+  el.requestFullscreen().catch(() => {
+    if (!fsWarned) { fsWarned = true; toast('Fullscreen is blocked in this view: press F11 (or open the page in its own tab)', true); }
+  });
+}
+/** One action for "present": Present mode + fullscreen; from Configure → Landing it opens on the landing page. */
+function presentNow() {
+  if (ui.mode === 'edit' && ui.tab === 'landing' && doc.landing.enabled) ui.view = 'landing';
+  enterFullscreen();
+  setMode('present');
+}
 function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => toast('Fullscreen was blocked by the browser', true));
   else document.exitFullscreen?.();
@@ -1944,7 +1959,7 @@ function showLanding(atEnd = false) {
   updateLandingDots();
 }
 $('#landing').addEventListener('click', e => {
-  if (e.target.closest('[data-act="start"]')) { if (ui.mode === 'present') startJourney(); else toast('Start Journey works in Present mode'); return; }
+  if (e.target.closest('[data-act="start"]')) { if (ui.mode === 'present') { enterFullscreen(); startJourney(); } else toast('Start Journey works in Present mode'); return; }
   const dot = e.target.closest('[data-lsec]'); if (dot) return scrollToSection(+dot.dataset.lsec);
   const img = e.target.closest('img[data-zoom]'); if (img) openLightbox(img.src, img.alt);
 });
@@ -2034,7 +2049,7 @@ function setMode(m) {
   });
   renderHeader(); renderLogo(); saveUi();
 }
-$('#modeSeg').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
+$('#modeSeg').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; if (b.dataset.mode === 'present') presentNow(); else setMode('edit'); });
 $('#logoSlot').addEventListener('click', () => { if (ui.mode === 'edit') uploadLogo(); else if (!onLanding()) showLanding(); });
 
 function select(type, id) {
@@ -2624,7 +2639,7 @@ document.addEventListener('keydown', e => {
   if ($('#dialogWrap').classList.contains('open')) { if (k === 'Escape') closeDialog(false); if (k === 'Enter') { e.preventDefault(); closeDialog(true); } return; }
   if ($('#lightbox').classList.contains('open')) { if (k === 'Escape' || k === ' ' || k === 'Enter') { e.preventDefault(); closeLightbox(); } return; }
   if (typing) { if (k === 'Escape') e.target.blur(); return; }
-  if (!mod && !e.altKey && (k === 'e' || k === 'E') && !document.body.classList.contains('read-only')) { e.preventDefault(); setMode(ui.mode === 'present' ? 'edit' : 'present'); return; }
+  if (!mod && !e.altKey && (k === 'e' || k === 'E') && !document.body.classList.contains('read-only')) { e.preventDefault(); if (ui.mode === 'present') setMode('edit'); else presentNow(); return; }
 
   if (ui.mode === 'present') {
     $('#keyHint').classList.add('gone');
@@ -2633,7 +2648,7 @@ document.addEventListener('keydown', e => {
       switch (k) {
         case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Spacebar': e.preventDefault(); return landingStep(1);
         case 'ArrowLeft': case 'ArrowUp': case 'PageUp': e.preventDefault(); return landingStep(-1);
-        case 'Enter': e.preventDefault(); return startJourney();
+        case 'Enter': e.preventDefault(); enterFullscreen(); return startJourney();
         case 'Home': e.preventDefault(); return scrollToSection(0);
         case 'End': e.preventDefault(); return scrollToSection(landingSections().length - 1);
         case 'f': case 'F': e.preventDefault(); return toggleFullscreen();
