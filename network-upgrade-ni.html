@@ -547,6 +547,58 @@ body.read-only #modeSeg, body.read-only .top-right > kbd, body.read-only .key-hi
 .tl-list li{position:relative;padding-left:20px;font-size:clamp(14px,1vw,17px);line-height:1.5;color:var(--text-2)}
 .tl-list li::before{content:"";position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--red)}
 @media (max-width:1100px){ .tl{grid-template-columns:1fr} .tl-rail{display:none} }
+/* flow overview (showcase) */
+.showcase-bar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:31;display:none;align-items:center;gap:18px;padding:10px 12px 10px 22px;border-radius:18px;white-space:nowrap}
+body.mode-present.showcase .showcase-bar{display:flex;animation:choicesIn calc(.6s*var(--spd)) var(--ease) calc(.6s*var(--spd)) both}
+.sc-meta{display:flex;flex-direction:column;gap:2px}
+.sc-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red-glow)}
+.sc-count{font-size:14px;color:var(--text-2);font-weight:550}
+.lp-btn.sm{height:46px;padding:0 20px 0 24px;font-size:15.5px}
+body.showcase .dock,body.showcase .choices,body.showcase .key-hint{display:none!important}
+body.mode-present.showcase .block.block{opacity:1;transform:none;border-color:color-mix(in srgb,var(--accent) 75%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 14%,#161616) 0%,#121212 80%);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent),0 0 44px -8px color-mix(in srgb,var(--accent) 55%,transparent),0 20px 40px -20px #000;
+  animation:scIn calc(.75s*var(--spd)) var(--ease) both;animation-delay:calc(var(--ord,0)*85ms*var(--spd) + 150ms)}
+body.mode-present.showcase .block .glyph{background:color-mix(in srgb,var(--accent) 24%,#1a1a1a);border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:#fff}
+body.mode-present.showcase .block .b-num{color:color-mix(in srgb,var(--accent) 55%,#fff)}
+body.mode-present.showcase .block .b-h{color:#fff}
+body.mode-present.showcase .block .b-check{display:none}
+@keyframes scIn{from{opacity:0;transform:translateY(14px) scale(.94)}}
+body.mode-present.showcase .edge.edge{opacity:1;animation:scFade calc(.7s*var(--spd)) ease both;animation-delay:calc(var(--ord,0)*85ms*var(--spd) + 380ms)}
+body.mode-present.showcase .edge.edge .edge-line{stroke:var(--ec,#E40000);stroke-width:2.5;stroke-dasharray:7 7;animation:flow calc(1.2s*var(--spd)) linear infinite;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ec,#E40000) 60%,transparent))}
+body.mode-present.showcase .edge.edge .edge-head{fill:var(--ec,#E40000)}
+body.mode-present.showcase .edge-label{color:#fff;border-color:color-mix(in srgb,var(--ec,#E40000) 70%,transparent);background:color-mix(in srgb,var(--ec,#E40000) 16%,#111);opacity:1;animation:scFade .6s ease both;animation-delay:calc(var(--ord,0)*85ms*var(--spd) + 450ms)}
+@keyframes scFade{from{opacity:0}}
+/* callout colour code */
+.callout.custom{border-color:color-mix(in srgb,var(--cc) 55%,transparent);border-style:solid;background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 15%,transparent),color-mix(in srgb,var(--cc) 3%,transparent))}
+.callout.custom .co-ic{color:var(--cc)}
+.callout.custom .co-t{color:color-mix(in srgb,var(--cc) 30%,#fff)}
+.sw-def{height:24px;padding:0 9px;border-radius:7px;border:1px solid #333;font-size:11.5px;color:var(--text-3)}
+.sw-def.on{border-color:#fff;color:#fff}
+/* hidden sections (Configure preview only) */
+.landing.static .lp-sec.is-hidden{opacity:.32}
+.landing.static .lp-sec.is-hidden::before{content:"Hidden in Present";position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:3;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;background:#2a1414;border:1px solid rgba(228,0,0,.5)}
+.btn.on-hide{color:var(--red-glow)}
+/* roadmap (future vision + autonomous execution flow) */
+.lp-in.rm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,96px);align-items:center;text-align:left;max-width:1400px}
+.rm-left .lp-h1.sm{line-height:1.05}
+.rm-text{margin-top:28px;font-size:clamp(18px,1.45vw,26px);line-height:1.55;color:var(--text-2)}
+.rm-right{padding:clamp(24px,2.4vw,40px);border-radius:26px;background:linear-gradient(180deg,rgba(28,28,28,.92),rgba(16,16,16,.92));border:1px solid #262626;box-shadow:0 40px 80px -40px #000}
+.rm-ft{text-align:center;font-size:clamp(20px,1.6vw,28px);font-weight:750;letter-spacing:-.015em;margin-bottom:26px}
+.rm-steps{list-style:none;position:relative;display:flex;flex-direction:column;gap:14px}
+.rm-rail{position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:#2a2a2a;border-radius:2px;overflow:hidden}
+.rm-rail b{position:absolute;inset:0;transform-origin:50% 0;transform:scaleY(0);background:linear-gradient(180deg,var(--red),#FF3B3B);transition:transform calc(1.6s*var(--spd)) var(--ease) .3s}
+.rm-right.in .rm-rail b,.landing.static .rm-rail b{transform:none}
+.rm-rail::after{content:"";position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:#FF3B3B;box-shadow:0 0 12px 3px rgba(255,59,59,.7);animation:rmDot 3.2s var(--ease-io) infinite;animation-delay:2s;opacity:0}
+@keyframes rmDot{0%{top:0;opacity:0}10%,90%{opacity:1}100%{top:calc(100% - 10px);opacity:0}}
+.rm-step{position:relative;display:flex;align-items:stretch;gap:16px;opacity:0;transform:translateX(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--k)*140ms*var(--spd) + .35s)}
+.rm-right.in .rm-step,.landing.static .rm-step{opacity:1;transform:none}
+.rm-num{flex:none;width:44px;height:44px;margin-top:6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;background:#0A0A0A;border:2px solid var(--red);box-shadow:0 0 0 5px rgba(228,0,0,.10),0 0 22px -4px rgba(228,0,0,.7);position:relative;z-index:1}
+.rm-card{flex:1;padding:14px 18px;border-radius:14px;background:#141414;border:1px solid #2a2a2a;transition:border-color .25s}
+.rm-step:hover .rm-card{border-color:rgba(228,0,0,.5)}
+.rm-d{font-size:clamp(15px,1.1vw,19px);line-height:1.4;color:#ededed}
+.rm-l{margin-top:6px;font-size:clamp(13.5px,1vw,17px);font-weight:700;color:var(--red-glow)}
+@media (max-width:1200px){ .lp-in.rm{grid-template-columns:1fr} }
 body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{display:none!important}
 .add-grid.three{grid-template-columns:repeat(3,1fr)}
 .ch-ed{border:1px solid #232323;border-radius:10px;padding:10px;margin-bottom:10px;background:#0e0e0e}
@@ -629,6 +681,11 @@ body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{d
       <span><kbd>→</kbd><kbd>Space</kbd> next</span><span><kbd>←</kbd> back</span><span><kbd>O</kbd> overview</span><span><kbd>F</kbd> fullscreen</span><span><kbd>E</kbd> configure</span>
     </div>
     <div class="choices glass present-only no-canvas" id="choices" style="display:none"></div>
+    <div class="showcase-bar glass present-only no-canvas" id="showcaseBar">
+      <div class="sc-meta"><span class="sc-eyebrow">Flow overview</span><span class="sc-count" id="scCount"></span></div>
+      <button class="lp-btn sm" data-act="begin">Present journey<span data-ic="arrowR" data-s="17"></span></button>
+      <span class="lp-hint"><kbd>→</kbd> or <kbd>Enter</kbd> · <kbd>←</kbd> back</span>
+    </div>
     <div class="dock glass present-only no-canvas" id="dock">
       <button class="dock-btn" data-act="prev" title="Previous (←)"><span data-ic="chevL"></span><span class="lbl">Previous</span></button>
       <div class="dock-steps" id="dockSteps"></div>
@@ -753,6 +810,8 @@ const ICONS = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
   hbullets: '<circle cx="4" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><path d="M3 7.5h18M3 16.5h18" opacity=".35"/>',
   chart: '<path d="M3.5 20.5h17"/><path d="m4 16 4.5-5 4 3 7-8"/><circle cx="19.5" cy="6" r="1.2"/>',
+  eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.6c.5-.1.9-.1 1.4-.1 6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 3.9M6.4 6.9C3.9 8.6 2.5 12 2.5 12s3.5 6.5 9.5 6.5c1.5 0 2.9-.4 4.2-1"/><path d="M9.9 9.9a2.8 2.8 0 0 0 4.2 4.2"/>',
+  route: '<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/>',
   tag: '<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a2 2 0 0 1 1.4.6l6.4 6.4a2 2 0 0 1 0 2.8l-6.9 6.9a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.4Z"/><circle cx="8.5" cy="8.5" r="1.4"/>',
   parallel: '<path d="M4 12h3.5M16.5 12H20M7.5 12c2.5 0 2.5-5.5 5-5.5h4M7.5 12c2.5 0 2.5 5.5 5 5.5h4"/>',
   logo: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m3.5 16 4.6-4.6a1.6 1.6 0 0 1 2.3 0l6.1 6.1M14 13l1.6-1.6a1.6 1.6 0 0 1 2.3 0l2.6 2.6"/>'
@@ -947,6 +1006,7 @@ const ui = {
   mode: 'present', cur: 0, sel: null,            // sel = {type:'block'|'edge', id}
   tab: 'block', connect: false, connectFrom: null,
   panelOpen: false, panelTab: 0, preview: true, overview: false,
+  showcase: false,                                // present mode: the zoomed-out, colour-lit flow overview after Start Journey
   view: 'landing',                                // present mode: 'landing' page, the 'journey' canvas or the 'ending' page
   pageEdit: 'landing',                            // Configure → Pages: which page is being edited
   arriving: new Set(), navToken: 0
@@ -1346,8 +1406,9 @@ function renderEdges() {
   let paths = '', labels = '';
   doc.edges.forEach(e => {
     const g = edgeGeom(e); if (!g) return;
-    paths += `<g class="edge" data-edge="${e.id}"><path class="edge-hit" d="${g.d}"/><path class="edge-line" d="${g.d}"/><path class="edge-head" d="${g.head}"/></g>`;
-    if (e.label) labels += `<div class="edge-label" data-edge="${e.id}" style="left:${g.mid.x}px;top:${g.mid.y}px">${esc(e.label)}</div>`;
+    const src = byId(e.from), ec = (src && src.accent) || RED, eo = Math.max(0, stageOf(e.from));
+    paths += `<g class="edge" data-edge="${e.id}" style="--ec:${ec};--ord:${eo}"><path class="edge-hit" d="${g.d}"/><path class="edge-line" d="${g.d}"/><path class="edge-head" d="${g.head}"/></g>`;
+    if (e.label) labels += `<div class="edge-label" data-edge="${e.id}" style="left:${g.mid.x}px;top:${g.mid.y}px;--ec:${ec};--ord:${eo}">${esc(e.label)}</div>`;
   });
   $('#edgeLayer').innerHTML = paths;
   $('#labels').innerHTML = labels;
@@ -1411,14 +1472,17 @@ function renderHeader() {
   document.title = s.title || 'Process';
   $('#subText').textContent = ui.mode === 'edit' ? 'Configure · changes save automatically' : 'Process walkthrough';
   const curName = cur.length > 1 ? cur.map(b => b.heading).join('  ∥  ') : cur[0] ? cur[0].heading : '';
-  if (onLanding()) {
+  if (ui.mode === 'present' && ui.showcase) {
+    $('#counter').innerHTML = `Flow overview<span class="cur-name">${n} steps · press <kbd>→</kbd> to present</span>`;
+    $('#progressFill').style.width = '0%';
+  } else if (onLanding()) {
     $('#counter').innerHTML = `Journey overview<span class="cur-name">${n} steps · press <kbd>Enter</kbd> to start</span>`;
     $('#progressFill').style.width = '0%';
   } else if (onEnding()) {
-    $('#counter').innerHTML = `Journey complete<span class="cur-name">Next 90 days</span>`;
+    $('#counter').innerHTML = `Journey complete<span class="cur-name">What's next</span>`;
     $('#progressFill').style.width = '100%';
   } else $('#counter').innerHTML = n ? `Step <b>${ui.cur + 1}</b> / ${n}${curName && ui.mode === 'present' ? `<span class="cur-name" title="${esc(curName)}">${cur.length > 1 ? '<span class="par-tag" style="margin-right:8px">PARALLEL</span>' : ''}${esc(curName)}</span>` : ''}` : 'No steps in sequence';
-  if (!onOverlay()) $('#progressFill').style.width = n ? ((ui.cur + 1) / n * 100) + '%' : '0%';
+  if (!onOverlay() && !(ui.mode === 'present' && ui.showcase)) $('#progressFill').style.width = n ? ((ui.cur + 1) / n * 100) + '%' : '0%';
   document.body.classList.toggle('no-progress', !s.showProgress);
   document.body.classList.toggle('hide-numbers', !s.showNumbers);
   document.documentElement.style.setProperty('--spd', SPEEDS[s.speed] || 1);
@@ -1442,7 +1506,8 @@ function itemHtml(it) {
       return `<figure class="p-fig">${src ? `<img src="${esc(src)}" alt="${esc(it.caption)}" data-zoom>` : `<div class="ph">${icon('image')}No image yet</div>`}${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`; }
     case 'kpi': return `<div class="kpi"><div class="kpi-v">${esc(it.value)}</div><div class="kpi-l">${esc(it.label)}</div></div>`;
     case 'callout': { const v = ['info', 'risk', 'note'].includes(it.variant) ? it.variant : 'info';
-      return `<div class="callout ${v}"><div class="co-ic">${icon(v === 'risk' ? 'warning' : v === 'note' ? 'note' : 'info', 18)}</div><div>${it.title ? `<div class="co-t">${esc(it.title)}</div>` : ''}<div class="co-x">${md(it.text)}</div></div></div>`; }
+      const cc = /^#[0-9a-f]{6}$/i.test(it.color || '') ? it.color : '';
+      return `<div class="callout ${v}${cc ? ' custom' : ''}"${cc ? ` style="--cc:${cc}"` : ''}><div class="co-ic">${icon(v === 'risk' ? 'warning' : v === 'note' ? 'note' : 'info', 18)}</div><div>${it.title ? `<div class="co-t">${esc(it.title)}</div>` : ''}<div class="co-x">${md(it.text)}</div></div></div>`; }
     case 'divider': return `<hr class="p-div">`;
     case 'hbullets': return `<div class="p-hb">${hbHtml(it.items, it.scroll)}</div>`;
     case 'tags': return `<div class="p-tags">${(Array.isArray(it.tags) ? it.tags : []).filter(t => String(t.text || '').trim())
@@ -1760,7 +1825,8 @@ const LANDING_TYPES = {
   hbullets: { label: 'Bullets row',  icon: 'hbullets' },
   image:    { label: 'Image',        icon: 'image' },
   cta:      { label: 'Call to action', icon: 'arrowR' },
-  timeline: { label: 'Timeline',     icon: 'calendar' }
+  timeline: { label: 'Timeline',     icon: 'calendar' },
+  roadmap:  { label: 'Roadmap',      icon: 'route' }
 };
 const LANDING_ICONS = ['user', 'target', 'people', 'router', 'server', 'cloud', 'shield', 'check', 'tower', 'document', 'calendar', 'warning'];
 function newPhase(period = 'Days', title = 'New phase', items = 'First action\nSecond action') { return { id: uid('p'), period, title, items }; }
@@ -1780,6 +1846,10 @@ function newSection(type) {
     case 'hbullets': return { id, type, title: 'Key outcomes', items: 'First point\nSecond point\nThird point', scroll: false };
     case 'image': return { id, type, title: '', src: '', caption: '' };
     case 'cta': return { id, type, title: 'From plan to RFS,', highlight: 'end to end', subtitle: 'Walk through every step of the Network Upgrade (NI) journey.', cta: 'Start Journey', action: 'start' };
+    case 'roadmap': return { id, type, eyebrow: 'Roadmap', title: 'Future Scalable', highlight: 'Vision',
+      text: 'From detection to execution, AI automates planning, MOP creation, scheduling and implementation, enabling proactive and autonomous network capacity management.',
+      flowTitle: 'Autonomous Execution Flow',
+      steps: 'System detects network elements nearing capacity thresholds | High Utilization Identified\nAI generates an expansion or optimization plan aligned to policy | Create Plan\nAI engine drafts validated, sequenced method of procedure documents | Automatically Prepares Standardized MOPs\nIntelligent Scheduler selects optimal slot by skill, readiness and criticality | Identifies Best Execution Window\nMinimal manual intervention: fully automated push with post checks | Approved Changes Executed' };
     case 'timeline': return { id, type, eyebrow: 'Next steps', title: 'The next', highlight: '90 days', subtitle: 'What we will deliver next, phase by phase.',
       phases: [newPhase('Days 0–30', 'Phase one', 'First action\nSecond action'), newPhase('Days 31–60', 'Phase two', 'First action\nSecond action'), newPhase('Days 61–90', 'Phase three', 'First action\nSecond action')] };
   }
@@ -1811,7 +1881,8 @@ function defaultEnding() {
   charts.title = 'The trend we are'; charts.highlight = 'building on'; charts.subtitle = 'Volumes keep rising while closure gets faster: the base for the next 90 days.';
   charts.charts = lc.charts.map(c => ({ ...c, id: uid('c') }));
   cta.title = 'Thank you'; cta.highlight = ''; cta.subtitle = 'Questions & discussion'; cta.cta = 'Back to start'; cta.action = 'home';
-  return { enabled: true, sections: [tl, charts, cta] };
+  tl.hidden = true;                                // kept for later, not shown in Present
+  return { enabled: true, sections: [charts, newSection('roadmap'), tl, cta] };
 }
 function normalizeLanding(l) { return normalizePage(l, defaultLanding); }
 function normalizePage(l, def) {
@@ -1876,7 +1947,7 @@ function chartSvg(points) {
 }
 function sectionHtml(s, i) {
   let d = 0; const rv = () => `rv" style="--d:${d++}`;
-  const open = `<section class="lp-sec lp-${s.type}" data-sec="${i}" data-id="${s.id}"><div class="lp-in">`;
+  const open = `<section class="lp-sec lp-${s.type}${s.hidden ? ' is-hidden' : ''}" data-sec="${i}" data-id="${s.id}"><div class="lp-in">`;
   switch (s.type) {
     case 'hero': {
       let q = esc(s.quote || '');
@@ -1920,6 +1991,18 @@ function sectionHtml(s, i) {
       return open + `<h2 class="lp-h1 sm ${rv()}">${esc(s.title)}${s.highlight ? ` <span class="hl">${esc(s.highlight)}</span>` : ''}</h2>
         ${s.subtitle ? `<p class="lp-sub ${rv()}">${esc(s.subtitle)}</p>` : ''}
         <div class="lp-ctas ${rv()}"><button class="lp-btn" data-act="${s.action === 'home' ? 'home' : 'start'}">${s.action === 'home' ? icon('home', 18, 2) : ''}${esc(s.cta || 'Start Journey')}${s.action === 'home' ? '' : icon('arrowR', 19, 2.2)}</button></div></div></section>`;
+    case 'roadmap': {
+      const st = pairs(s.steps);
+      return open.replace('<div class="lp-in">', '<div class="lp-in rm">') + `
+        <div class="rm-left">${s.eyebrow ? `<div class="lp-eyebrow ${rv()}">${esc(s.eyebrow)}</div>` : ''}
+          <h2 class="lp-h1 sm ${rv()}">${esc(s.title)}${s.highlight ? ` <span class="hl">${esc(s.highlight)}</span>` : ''}</h2>
+          ${s.text ? `<p class="rm-text ${rv()}">${inlineMd(esc(s.text))}</p>` : ''}</div>
+        <div class="rm-right ${rv()}">${s.flowTitle ? `<div class="rm-ft">${esc(s.flowTitle)}</div>` : ''}
+          <ol class="rm-steps" style="--n:${st.length}"><i class="rm-rail"><b></b></i>
+          ${st.map(([d, l], k) => `<li class="rm-step" style="--k:${k}"><span class="rm-num">${k + 1}</span>
+            <div class="rm-card"><div class="rm-d">${inlineMd(esc(d))}</div>${l ? `<div class="rm-l">${inlineMd(esc(l))}</div>` : ''}</div></li>`).join('')}</ol></div>
+      </div></section>`;
+    }
     case 'timeline': {
       const ph = s.phases || [];
       return open + (s.eyebrow ? `<div class="lp-eyebrow ${rv()}">${esc(s.eyebrow)}</div>` : '') + titleHtml(s, 'lp-h1 sm') +
@@ -1937,7 +2020,8 @@ function sectionHtml(s, i) {
 /* ---- render / show / hide ---- */
 let landingObserver = null, landingSig = '';
 function renderLanding(force = false) {
-  const L = curPage(), sc = $('#lpScroller');
+  const L0 = curPage(), sc = $('#lpScroller');
+  const L = { ...L0, sections: ui.mode === 'edit' ? L0.sections : L0.sections.filter(x => !x.hidden) };   // hidden sections: preview only
   const sig = JSON.stringify(L) + '|' + ui.mode + '|' + pageKey();
   if (!force && sig === landingSig) return;
   landingSig = sig;
@@ -2004,18 +2088,47 @@ function startJourney() {
   ui.view = 'journey'; ui.cur = 0; ui.overview = false; ui.arriving = new Set(); cancelPulses();
   el.classList.add('leaving'); document.body.classList.remove('view-landing');
   setTimeout(() => { el.classList.remove('show', 'leaving'); }, 750 * sp);
-  camTo(fitTarget(), 0);
-  applyStates(); renderHeader(); renderPresentUi(); wake(); saveUi();
-  setTimeout(() => {
-    if (ui.view !== 'journey' || ui.mode !== 'present') return;
-    const ps = panelBlocks();
-    camTo(focusTarget(activeIds().map(byId).filter(Boolean), ps.length > 0), 1400 * sp);
-    if (ps.length) setTimeout(() => { if (ui.view === 'journey' && ui.mode === 'present' && !ui.panelOpen) { openPanel(ps, true); ui.panelOpen = true; renderPresentUi(); } }, 900 * sp);
-  }, 380 * sp);
+  enterShowcase(); saveUi();
 }
+/**
+ * FLOW OVERVIEW: after Start Journey the whole flow is shown zoomed out, every block lit in its
+ * own accent colour (cascading in sequence) with live, coloured connectors. → / Enter / the
+ * "Present journey" button then zooms into step 1 exactly like the normal journey.
+ */
+function enterShowcase() {
+  const sp = speed(), sm = stageMap(), n = stageCount();
+  ui.showcase = true; ui.overview = false;
+  if (ui.panelOpen) { closePanelEl(); ui.panelOpen = false; }
+  for (const [id, el] of blockEls) el.style.setProperty('--ord', sm.has(id) ? sm.get(id) : n);
+  renderEdges();
+  document.body.classList.remove('showcase'); void document.body.offsetWidth;   // restart the cascade
+  document.body.classList.add('showcase');
+  const par = stages().filter(x => x.length > 1).length;
+  $('#scCount').textContent = `${n} steps${par ? ` · ${par} parallel stage${par > 1 ? 's' : ''}` : ''}`;
+  const t = fitTarget();
+  camTo({ tx: t.tx, ty: t.ty, z: t.z }, 0);
+  const W = stage.clientWidth / 2, H = stage.clientHeight / 2, z0 = t.z * 1.12;        // gentle settle-in
+  camTo({ tx: W - (W - t.tx) / t.z * z0, ty: H - (H - t.ty) / t.z * z0, z: z0 }, 0);
+  camTo(t, 1500 * sp);
+  applyStates(); renderHeader(); renderPresentUi();
+}
+function exitShowcase() { ui.showcase = false; document.body.classList.remove('showcase'); }
+/** From the overview into the journey (step 1, or the block that was clicked). */
+function beginJourney(stageIdx = 0) {
+  if (!ui.showcase) return;
+  const sp = speed();
+  exitShowcase();
+  ui.cur = clamp(stageIdx, 0, Math.max(0, stageCount() - 1)); ui.arriving = new Set();
+  applyStates(); renderHeader(); renderPresentUi(); wake(); saveUi();
+  const ps = panelBlocks();
+  camTo(focusTarget(activeIds().map(byId).filter(Boolean), ps.length > 0), 1400 * sp);
+  if (ps.length) setTimeout(() => { if (!ui.showcase && ui.view === 'journey' && ui.mode === 'present' && !ui.panelOpen) { openPanel(ps, true); ui.panelOpen = true; renderPresentUi(); } }, 900 * sp);
+}
+$('#showcaseBar').addEventListener('click', e => { if (e.target.closest('[data-act="begin"]')) beginJourney(0); });
 /** Back to the landing page (from step 1, the Home dock button, the H key or the logo). */
 function showLanding(atEnd = false) {
   if (!doc.landing.enabled || ui.mode !== 'present') return;
+  exitShowcase();
   cancelPulses(); ui.arriving = new Set();
   if (ui.panelOpen) { closePanelEl(); ui.panelOpen = false; }
   ui.view = 'landing'; landingSig = '';
@@ -2089,6 +2202,8 @@ function landingInspector() {
           <label class="field"><span>…or image URL</span><input class="inp" data-lf="src" value="${isData || /^\/_blob\//.test(s.src || '') ? '' : esc(s.src)}" placeholder="${s.src ? 'Uploaded image' : 'https://…'}"></label>` + f(s, 'caption', 'Caption', 'Optional'); }
       case 'cta': return f(s, 'title', 'Title') + f(s, 'highlight', 'Highlighted words (red)') + f(s, 'subtitle', 'Subtitle') + f(s, 'cta', 'Button label') +
         `<label class="field"><span>Button action</span><select class="inp" data-lf="action"><option value="start"${s.action !== 'home' ? ' selected' : ''}>Start the journey</option><option value="home"${s.action === 'home' ? ' selected' : ''}>Back to the landing page</option></select></label>`;
+      case 'roadmap': return f(s, 'eyebrow', 'Eyebrow') + f(s, 'title', 'Title') + f(s, 'highlight', 'Highlighted words (red)') + ta(s, 'text', 'Description', 4) +
+        f(s, 'flowTitle', 'Flow title') + ta(s, 'steps', 'Steps', 7, 'One per line: <code>description | highlighted label</code>');
       case 'timeline': return f(s, 'eyebrow', 'Eyebrow') + f(s, 'title', 'Title') + f(s, 'highlight', 'Highlighted words (red)') + ta(s, 'subtitle', 'Subtitle', 2) +
         (s.phases || []).map((x, pi) => `<div class="ch-ed" data-pidx="${pi}"><div class="ch-h"><span>${icon('calendar', 13)} Phase ${pi + 1}</span><button class="btn ghost icon xs danger" data-act="ph-del" title="Remove phase">${icon('trash', 13)}</button></div>
           <div class="row"><label class="field grow"><span>Period</span><input class="inp" data-phf="period" value="${esc(x.period)}" placeholder="Days 0–30"></label>
@@ -2107,7 +2222,9 @@ function landingInspector() {
     <div class="ci-list" id="lsList">${L.sections.map((s, i) => `<div class="ci ls" data-id="${s.id}">
       <div class="ci-head"><span class="grip" data-grip title="Drag to reorder">${icon('grip', 15)}</span>
         <span class="ci-type">${icon(LANDING_TYPES[s.type].icon, 14)}${LANDING_TYPES[s.type].label}</span><span class="sp"></span>
-        <button class="btn ghost icon xs" data-act="ls-go" title="Show in preview">${icon('eye', 14)}</button>
+        ${s.hidden ? '<span class="chip" style="height:18px;font-size:9.5px">Hidden</span>' : ''}
+        <button class="btn ghost icon xs${s.hidden ? ' on-hide' : ''}" data-act="ls-hide" title="${s.hidden ? 'Hidden in Present: click to show' : 'Hide in Present (kept for later)'}">${icon(s.hidden ? 'eyeOff' : 'eye', 14)}</button>
+        <button class="btn ghost icon xs" data-act="ls-go" title="Scroll the preview to this section">${icon('target', 14)}</button>
         <button class="btn ghost icon xs" data-act="ls-up" ${i === 0 ? 'disabled' : ''} title="Move up">${icon('up', 14)}</button>
         <button class="btn ghost icon xs" data-act="ls-down" ${i === n - 1 ? 'disabled' : ''} title="Move down">${icon('down', 14)}</button>
         <button class="btn ghost icon xs danger" data-act="ls-del" title="Remove section">${icon('trash', 14)}</button></div>
@@ -2128,7 +2245,7 @@ function previewSection(id) {
 function setMode(m) {
   if (m === ui.mode) return;
   if (m === 'edit' && document.body.classList.contains('read-only')) { toast('You have view-only access to this flow'); return; }
-  ui.mode = m; ui.overview = false;
+  ui.mode = m; ui.overview = false; exitShowcase();
   document.body.classList.toggle('mode-present', m === 'present');
   document.body.classList.toggle('mode-edit', m === 'edit');
   cancelPulses(); ui.arriving = new Set();
@@ -2349,7 +2466,7 @@ function endDrag() {
   }
   if (!d.moved) {
     if (ui.mode === 'edit') { if (ui.connect) { ui.connectFrom = null; $('#guideLayer').innerHTML = ''; applyStates(); } else if (ui.sel) select(null); }
-    else if (d.click) { const i = stageOf(d.click); if (i >= 0) goTo(i); }
+    else if (d.click) { const i = stageOf(d.click); if (i >= 0) { if (ui.showcase) beginJourney(i); else goTo(i); } }
   }
 }
 stage.addEventListener('pointerup', endDrag);
@@ -2479,6 +2596,9 @@ function itemEditor(it, i, n) {
         ${f('caption', 'Caption', 'Optional')}`; break; }
     case 'kpi': body = `<div class="row">${f('value', 'Value', '99.9%').replace('class="field"', 'class="field grow"')}${f('label', 'Label', 'Uptime').replace('class="field"', 'class="field grow"')}</div><p class="hint">Consecutive KPI items are shown side by side.</p>`; break;
     case 'callout': body = `<div class="field"><div class="seg sm">${['info', 'risk', 'note'].map(v => `<button class="${it.variant === v ? 'on' : ''}" data-act="ci-variant" data-v="${v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div></div>
+        <div class="field"><span class="flabel">Colour</span><div class="swatches">
+          <button class="sw-def${!it.color ? ' on' : ''}" data-act="ci-color" data-v="" title="Default for this type">Default</button>
+          ${TAG_COLORS.map(c => `<button class="sw sm${(it.color || '').toUpperCase() === c ? ' on' : ''}" style="background:${c}" data-act="ci-color" data-v="${c}" title="${c}"></button>`).join('')}</div></div>
         ${f('title', 'Title', 'Optional')}<label class="field"><span>Text</span><textarea class="inp" rows="3" data-ci="text">${esc(it.text)}</textarea></label>`; break;
     case 'divider': body = `<p class="hint" style="margin:0 0 10px">A thin red-to-grey rule between sections.</p>`; break;
     case 'hbullets': body = `<label class="field"><span>Items (one per line)</span><textarea class="inp" rows="4" data-ci="items">${esc(it.items)}</textarea></label>
@@ -2652,6 +2772,7 @@ insp.addEventListener('click', async e => {
     case 'ph-del': { const sct = landingSec(el); sct.phases.splice(+el.closest('.ch-ed').dataset.pidx, 1); return changed('ph-del', { inspector: true }); }
     case 'ls-add': { const ns = newSection(v); curPage().sections.push(ns); changed('ls-add', { inspector: true }); return previewSection(ns.id); }
     case 'ls-go': return previewSection(landingSec(el).id);
+    case 'ls-hide': { const sct = landingSec(el); sct.hidden = !sct.hidden; changed('ls-hide', { inspector: true }); previewSection(sct.id); return toast(sct.hidden ? 'Section hidden in Present (still editable here)' : 'Section shown in Present'); }
     case 'ls-up': case 'ls-down': { const arr = curPage().sections, i = arr.indexOf(landingSec(el)), j = act === 'ls-up' ? i - 1 : i + 1;
       if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; changed('ls-move', { inspector: true }); return previewSection(arr[j].id); }
     case 'ls-del': { const sct = landingSec(el), pg = curPage(); pg.sections = pg.sections.filter(x => x !== sct); changed('ls-del', { inspector: true }); return toast('Section removed (Ctrl+Z to undo)'); }
@@ -2684,6 +2805,7 @@ insp.addEventListener('click', async e => {
     case 'ci-down': if (ci < b.content.length - 1) { b.content.splice(ci + 1, 0, b.content.splice(ci, 1)[0]); changed('ci-move', { inspector: true }); } return;
     case 'ci-level': it.level = +v; return changed('ci', { inspector: true });
     case 'ci-variant': it.variant = v; return changed('ci', { inspector: true });
+    case 'ci-color': it.color = v; return changed('ci-color', { inspector: true });
     case 'tag-add': { it.tags = it.tags || []; const used = it.tags.map(t => t.color);
       it.tags.push({ id: uid('t'), text: 'New tag', color: TAG_COLORS.find(c => !used.includes(c)) || TAG_COLORS[0] });
       changed('tag-add', { inspector: true });
@@ -2768,6 +2890,15 @@ document.addEventListener('keydown', e => {
       }
       return;
     }
+    if (ui.showcase) {
+      switch (k) {
+        case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Spacebar': case 'Enter': e.preventDefault(); return beginJourney(0);
+        case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': e.preventDefault(); return doc.landing.enabled ? showLanding(true) : beginJourney(0);
+        case 'h': case 'H': e.preventDefault(); return showLanding();
+        case 'f': case 'F': e.preventDefault(); return toggleFullscreen();
+      }
+      return;
+    }
     switch (k) {
       case 'h': case 'H': e.preventDefault(); return showLanding();
       case 'ArrowRight': case 'PageDown': case ' ': case 'Spacebar': case 'ArrowDown': e.preventDefault(); return next();
@@ -2802,7 +2933,7 @@ document.addEventListener('keydown', e => {
   }
 });
 stage.addEventListener('scroll', () => { stage.scrollLeft = 0; stage.scrollTop = 0; });   // the canvas never scrolls; the camera moves instead
-window.addEventListener('resize', debounce(() => { syncPanelWidth(); if (ui.mode === 'present') { if (ui.overview) fitAll(true); else focusActive(true); } }, 150));
+window.addEventListener('resize', debounce(() => { syncPanelWidth(); if (ui.mode === 'present') { if (ui.overview || ui.showcase) fitAll(true); else focusActive(true); } }, 150));
 
 /* ═══════════════════════════════════════════════════════════════════════
    JS 10 · BOOT
