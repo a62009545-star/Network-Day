@@ -573,6 +573,18 @@ body.mode-present.showcase .showcase-bar{display:flex;animation:choicesIn calc(.
 .sc-count{font-size:14px;color:var(--text-2);font-weight:550}
 .lp-btn.sm{height:46px;padding:0 20px 0 24px;font-size:15.5px}
 body.showcase .dock,body.showcase .choices,body.showcase .key-hint{display:none!important}
+.sc-head{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:31;display:none;flex-direction:column;align-items:center;text-align:center;pointer-events:none;max-width:calc(100% - 80px)}
+body.mode-present.showcase .sc-head{display:flex;animation:schIn calc(.8s*var(--spd)) var(--ease) both}
+@keyframes schIn{from{opacity:0;transform:translate(-50%,-12px)}}
+.sch-eyebrow{font-size:12px;font-weight:650;letter-spacing:.38em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px}
+.sch-title{font-size:clamp(26px,2.4vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.1;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.sch-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px;pointer-events:auto}
+.lg-item{--lc:#22C55E;display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 14px 0 12px;border-radius:11px;
+  font-size:14.5px;font-weight:700;letter-spacing:.02em;color:#fff;background:rgba(18,18,18,.85);
+  border:1px solid color-mix(in srgb,var(--lc) 55%,transparent);box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 70%,transparent);backdrop-filter:blur(10px)}
+.lg-item i{width:22px;height:14px;border-radius:4px;border:2px solid var(--lc);background:color-mix(in srgb,var(--lc) 22%,#111);box-shadow:0 0 10px color-mix(in srgb,var(--lc) 70%,transparent)}
+.lg-item b{min-width:24px;height:22px;padding:0 7px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;
+  color:color-mix(in srgb,var(--lc) 30%,#fff);background:color-mix(in srgb,var(--lc) 22%,transparent)}
 body.mode-present.showcase .block.block{opacity:1;transform:none;border-color:color-mix(in srgb,var(--accent) 75%,transparent);
   background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 14%,#161616) 0%,#121212 80%);
   box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent),0 0 44px -8px color-mix(in srgb,var(--accent) 55%,transparent),0 20px 40px -20px #000;
@@ -699,6 +711,7 @@ body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{d
       <span><kbd>→</kbd><kbd>Space</kbd> next</span><span><kbd>←</kbd> back</span><span><kbd>O</kbd> overview</span><span><kbd>F</kbd> fullscreen</span><span><kbd>E</kbd> configure</span>
     </div>
     <div class="choices glass present-only no-canvas" id="choices" style="display:none"></div>
+    <div class="sc-head present-only no-canvas" id="scHead" aria-live="polite"></div>
     <div class="showcase-bar glass present-only no-canvas" id="showcaseBar">
       <div class="sc-meta"><span class="sc-eyebrow">Flow overview</span><span class="sc-count" id="scCount"></span></div>
       <button class="lp-btn sm" data-act="begin">Present journey<span data-ic="arrowR" data-s="17"></span></button>
@@ -1012,7 +1025,9 @@ function makeSample() {
   ];
   return {
     version: 1,
-    settings: { title: 'Network Upgrade – NI', logo: '', speed: 'normal', follow: true, showNumbers: true, showProgress: true, snap: true, keywords: DEFAULT_KEYWORDS() },
+    settings: { title: 'Network Upgrade – NI', logo: '', speed: 'normal', follow: true, showNumbers: true, showProgress: true, snap: true, keywords: DEFAULT_KEYWORDS(),
+      overviewEyebrow: 'End-to-end process', overviewTitle: 'Network Upgrade (NI) · Planning to RFS',
+      legend: [{ id: uid('lg'), text: 'Automated', color: '#22C55E' }, { id: uid('lg'), text: 'Manual', color: '#E40000' }] },
     blocks, edges, order: blocks.map(b => b.id),
     landing: defaultLanding(),
     ending: defaultEnding()
@@ -1514,7 +1529,19 @@ function renderLogo() {
   slot.innerHTML = logo ? `<img src="${esc(logo)}" alt="Logo">` : `${icon('logo', 13)}LOGO`;
   slot.title = ui.mode === 'edit' ? (logo ? 'Click to replace logo' : 'Click to upload logo (PNG / SVG)') : '';
 }
+/** Flow overview title + colour legend (legend colours match block accents; counts are live). */
+function renderOverviewHead() {
+  const st = doc.settings, el = $('#scHead'); if (!el) return;
+  const inOrder = doc.order.map(byId).filter(Boolean);
+  const legend = (st.legend || []).filter(l => String(l.text || '').trim());
+  const count = c => inOrder.filter(b => String(b.accent || RED).toUpperCase() === safeColor(c).toUpperCase()).length;
+  el.innerHTML = `${st.overviewEyebrow ? `<div class="sch-eyebrow">${esc(st.overviewEyebrow)}</div>` : ''}
+    ${st.overviewTitle ? `<h2 class="sch-title">${esc(st.overviewTitle)}</h2>` : ''}
+    ${legend.length ? `<div class="sch-legend">${legend.map(l => { const n = count(l.color);
+      return `<span class="lg-item" style="--lc:${safeColor(l.color)}"><i></i>${esc(l.text.trim())}${n ? `<b>${n}</b>` : ''}</span>`; }).join('')}</div>` : ''}`;
+}
 function renderHeader() {
+  renderOverviewHead();
   const s = doc.settings, n = stageCount(), cur = activeIds().map(byId).filter(Boolean);
   $('#titleText').textContent = s.title || 'Untitled';
   document.title = s.title || 'Process';
@@ -1646,7 +1673,8 @@ function focusTarget(bs, withPanel) {
 }
 function fitTarget() {
   const W = stage.clientWidth, H = stage.clientHeight, r = blocksBounds();
-  const padX = 90, padTop = 90, padBottom = ui.mode === 'present' ? 130 : 70;
+  const ov = ui.mode === 'present' && ui.showcase;
+  const padX = 90, padTop = ov ? 200 : 90, padBottom = ui.mode === 'present' ? 130 : 70;
   const z = clamp(Math.min((W - padX * 2) / r.w, (H - padTop - padBottom) / r.h), .15, 1.15);
   return { tx: W / 2 - (r.x + r.w / 2) * z, ty: padTop + (H - padTop - padBottom) / 2 - (r.y + r.h / 2) * z, z };
 }
@@ -2715,6 +2743,18 @@ function settingsInspector() {
     ${row('showProgress', 'Show progress bar')}
     ${row('snap', 'Snap to grid', 'Hold Alt while dragging to place freely')}
   </div>
+  <div class="sec"><div class="sec-h"><h4>Flow overview</h4></div>
+    <p class="hint">Shown above the whole flow after “Start Journey”. Legend colours match the block accent colours; each shows how many steps use it.</p>
+    <label class="field"><span>Small line above the title</span><input class="inp" data-s="overviewEyebrow" value="${esc(s.overviewEyebrow || '')}"></label>
+    <label class="field"><span>Title</span><input class="inp" data-s="overviewTitle" value="${esc(s.overviewTitle || '')}"></label>
+    <span class="flabel">Legend</span>
+    <div class="tag-ed">${(s.legend || []).map((l, li) => `<div class="tag-row" data-li="${li}">
+      <input class="inp" data-lg="text" value="${esc(l.text)}" placeholder="e.g. Automated" maxlength="30">
+      ${colorCtl(l.color, 'lg-color', 'data-lgc', `data-lid="${l.id}"`)}
+      <button class="btn ghost icon xs danger" data-act="lg-del" title="Remove">${icon('x', 13)}</button></div>`).join('')}</div>
+    <button class="btn xs" data-act="lg-add">${icon('plus', 13)}Add legend item</button>
+    <p class="hint" style="margin-top:8px">Tip: set each block's colour in Block → Accent colour (e.g. green for automated, red for manual).</p>
+  </div>
   <div class="sec"><div class="sec-h"><h4>Highlighted names</h4></div>
     <p class="hint">Names found in a block's subtitle (systems, teams) appear as bold colour badges on the card and in its detail panel.</p>
     <div class="tag-ed">${(s.keywords || []).map((k, ki) => `<div class="tag-row" data-ki="${ki}">
@@ -2774,7 +2814,7 @@ function sortable(list, itemSel, onDone) {
 }
 
 /* ---- inspector events (delegated) ---- */
-insp.addEventListener('change', e => { if (e.target.matches('input[type=color][data-kwc], input[type=color][data-tagc]')) renderInspector(); });
+insp.addEventListener('change', e => { if (e.target.matches('input[type=color][data-kwc], input[type=color][data-tagc], input[type=color][data-lgc]')) renderInspector(); });
 insp.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.lf) {
@@ -2799,6 +2839,13 @@ insp.addEventListener('input', e => {
     if (k === 'num' || k === 'heading') { const chip = $('.sec-h .chip', insp); if (chip) chip.textContent = 'Step ' + stepLabel(b); }
     if (k === 'accent') $$('.sw', insp).forEach(s => s.classList.toggle('on', s.dataset.v === t.value.toUpperCase()));
     History.commit('b.' + k + b.id);
+  } else if (t.dataset.lg) {
+    const l = (doc.settings.legend || [])[+t.closest('.tag-row').dataset.li]; if (!l) return;
+    l.text = t.value; renderAll(); History.commit('lg.' + l.id);
+  } else if (t.hasAttribute('data-lgc')) {
+    const l = (doc.settings.legend || []).find(x => x.id === t.dataset.lid); if (!l) return;
+    l.color = t.value.toUpperCase(); renderAll(); History.commit('lgc.' + l.id);
+    t.closest('.tag-sw').querySelectorAll('.sw').forEach(x => x.classList.remove('on')); t.parentElement.classList.add('on');
   } else if (t.hasAttribute('data-kwc')) {
     const kk = kwById(t.dataset.kid); if (!kk) return;
     kk.color = t.value.toUpperCase(); renderAll(); History.commit('kwc.' + kk.id);
@@ -2879,6 +2926,11 @@ insp.addEventListener('click', async e => {
     case 'ci-level': it.level = +v; return changed('ci', { inspector: true });
     case 'ci-variant': it.variant = v; return changed('ci', { inspector: true });
     case 'ci-color': it.color = v; return changed('ci-color', { inspector: true });
+    case 'lg-add': { const ll = doc.settings.legend = doc.settings.legend || []; const used = ll.map(x => x.color);
+      ll.push({ id: uid('lg'), text: '', color: TAG_COLORS.find(c => !used.includes(c)) || TAG_COLORS[0] }); changed('lg-add', { inspector: true });
+      return requestAnimationFrame(() => { const r = $$('[data-lg="text"]').pop(); if (r) r.focus(); }); }
+    case 'lg-del': doc.settings.legend.splice(+el.closest('.tag-row').dataset.li, 1); return changed('lg-del', { inspector: true });
+    case 'lg-color': { const l = (doc.settings.legend || []).find(x => x.id === el.dataset.lid); if (l) l.color = v; return changed('lg-color', { inspector: true }); }
     case 'kw-add': { const kl = doc.settings.keywords = doc.settings.keywords || []; const used = kl.map(k => k.color);
       kl.push({ id: uid('k'), text: '', color: TAG_COLORS.find(c => !used.includes(c)) || TAG_COLORS[0] }); changed('kw-add', { inspector: true });
       return requestAnimationFrame(() => { const r = $$('[data-kw="text"]').pop(); if (r) r.focus(); }); }
