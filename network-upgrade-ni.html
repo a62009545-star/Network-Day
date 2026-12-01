@@ -1590,7 +1590,7 @@ function openPanel(list, animate = true) {
   ui.panelTab = clamp(ui.panelTab, 0, list.length - 1);
   const b = list[ui.panelTab];
   syncPanelWidth();
-  $('#panelEyebrow').innerHTML = `Step ${esc(stepLabel(b))}<span>${esc(b.heading)}</span>${kwBadges(kwSplit(b).found)}`;
+  $('#panelEyebrow').innerHTML = `Step ${esc(stepLabel(b))}<span>${esc(b.heading)}</span>`;
   $('#panelTabs').innerHTML = list.length > 1 ? list.map((x, i) =>
     `<button class="panel-tab${i === ui.panelTab ? ' on' : ''}" data-ptab="${i}"><span class="pt-n">${esc(stepLabel(x))}</span>${esc(x.heading)}</button>`).join('') : '';
   $('#panelBody').innerHTML = panelHtml(b, animate);
