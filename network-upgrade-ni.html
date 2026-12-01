@@ -578,12 +578,12 @@ body.mode-present.showcase .sc-head{display:flex;animation:schIn calc(.8s*var(--
 @keyframes schIn{from{opacity:0;transform:translate(-50%,-12px)}}
 .sch-eyebrow{font-size:12px;font-weight:650;letter-spacing:.38em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px}
 .sch-title{font-size:clamp(26px,2.4vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.1;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.8)}
-.sch-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px;pointer-events:auto}
-.lg-item{--lc:#22C55E;display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 14px 0 12px;border-radius:11px;
-  font-size:14.5px;font-weight:700;letter-spacing:.02em;color:#fff;background:rgba(18,18,18,.85);
-  border:1px solid color-mix(in srgb,var(--lc) 55%,transparent);box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 70%,transparent);backdrop-filter:blur(10px)}
-.lg-item i{width:22px;height:14px;border-radius:4px;border:2px solid var(--lc);background:color-mix(in srgb,var(--lc) 22%,#111);box-shadow:0 0 10px color-mix(in srgb,var(--lc) 70%,transparent)}
-.lg-item b{min-width:24px;height:22px;padding:0 7px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;
+.sc-legend{position:absolute;right:24px;bottom:26px;z-index:31;display:none;flex-direction:column;align-items:stretch;gap:6px;padding:10px;border-radius:14px}
+body.mode-present.showcase .sc-legend:not(.empty){display:flex;animation:choicesIn calc(.6s*var(--spd)) var(--ease) calc(.5s*var(--spd)) both}
+.lg-item{--lc:#22C55E;display:flex;align-items:center;gap:8px;min-width:132px;height:24px;padding:0 4px;
+  font-size:12px;font-weight:650;letter-spacing:.02em;color:var(--text-2);white-space:nowrap}
+.lg-item i{width:16px;height:11px;border-radius:3px;border:1.5px solid var(--lc);flex:none;background:color-mix(in srgb,var(--lc) 22%,#111);box-shadow:0 0 10px color-mix(in srgb,var(--lc) 70%,transparent)}
+.lg-item b{margin-left:auto;min-width:20px;height:18px;padding:0 6px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;
   color:color-mix(in srgb,var(--lc) 30%,#fff);background:color-mix(in srgb,var(--lc) 22%,transparent)}
 body.mode-present.showcase .block.block{opacity:1;transform:none;border-color:color-mix(in srgb,var(--accent) 75%,transparent);
   background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 14%,#161616) 0%,#121212 80%);
@@ -712,6 +712,7 @@ body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{d
     </div>
     <div class="choices glass present-only no-canvas" id="choices" style="display:none"></div>
     <div class="sc-head present-only no-canvas" id="scHead" aria-live="polite"></div>
+    <div class="sc-legend glass present-only no-canvas" id="scLegend" aria-label="Legend"></div>
     <div class="showcase-bar glass present-only no-canvas" id="showcaseBar">
       <div class="sc-meta"><span class="sc-eyebrow">Flow overview</span><span class="sc-count" id="scCount"></span></div>
       <button class="lp-btn sm" data-act="begin">Present journey<span data-ic="arrowR" data-s="17"></span></button>
@@ -1536,9 +1537,12 @@ function renderOverviewHead() {
   const legend = (st.legend || []).filter(l => String(l.text || '').trim());
   const count = c => inOrder.filter(b => String(b.accent || RED).toUpperCase() === safeColor(c).toUpperCase()).length;
   el.innerHTML = `${st.overviewEyebrow ? `<div class="sch-eyebrow">${esc(st.overviewEyebrow)}</div>` : ''}
-    ${st.overviewTitle ? `<h2 class="sch-title">${esc(st.overviewTitle)}</h2>` : ''}
-    ${legend.length ? `<div class="sch-legend">${legend.map(l => { const n = count(l.color);
-      return `<span class="lg-item" style="--lc:${safeColor(l.color)}"><i></i>${esc(l.text.trim())}${n ? `<b>${n}</b>` : ''}</span>`; }).join('')}</div>` : ''}`;
+    ${st.overviewTitle ? `<h2 class="sch-title">${esc(st.overviewTitle)}</h2>` : ''}`;
+  // legend: compact card in the bottom-right corner
+  const lg = $('#scLegend');
+  lg.innerHTML = legend.map(l => { const n = count(l.color);
+    return `<span class="lg-item" style="--lc:${safeColor(l.color)}"><i></i>${esc(l.text.trim())}${n ? `<b>${n}</b>` : ''}</span>`; }).join('');
+  lg.classList.toggle('empty', !legend.length);
 }
 function renderHeader() {
   renderOverviewHead();
@@ -1674,7 +1678,7 @@ function focusTarget(bs, withPanel) {
 function fitTarget() {
   const W = stage.clientWidth, H = stage.clientHeight, r = blocksBounds();
   const ov = ui.mode === 'present' && ui.showcase;
-  const padX = 90, padTop = ov ? 200 : 90, padBottom = ui.mode === 'present' ? 130 : 70;
+  const padX = 90, padTop = ov ? 150 : 90, padBottom = ui.mode === 'present' ? 130 : 70;
   const z = clamp(Math.min((W - padX * 2) / r.w, (H - padTop - padBottom) / r.h), .15, 1.15);
   return { tx: W / 2 - (r.x + r.w / 2) * z, ty: padTop + (H - padTop - padBottom) / 2 - (r.y + r.h / 2) * z, z };
 }
