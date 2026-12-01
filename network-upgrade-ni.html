@@ -769,6 +769,9 @@ body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{d
 <div class="toasts" id="toasts"></div>
 <input type="file" id="fileInput" hidden>
 
+<!-- Baked-in flow snapshot: filled by scripts/embed_snapshot.py for the published build so that
+     viewers who cannot read the shared store (e.g. signed out) still see the real flow. -->
+<script type="application/json" id="flowSnapshot"></script>
 <script>
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1110,8 +1113,33 @@ function stepLabel(b) {
    ═══════════════════════════════════════════════════════════════════════ */
 const STORE_KEY = 'airtel-network-upgrade-ni:flow:v1';
 const UI_KEY = 'airtel-network-upgrade-ni:ui:v1';
+/** The flow snapshot baked into the published page (null when the slot is empty). */
+function embeddedSnapshot() {
+  try {
+    const el = document.getElementById('flowSnapshot'), t = el && el.textContent.trim();
+    if (!t) return null;
+    const snap = JSON.parse(t);
+    return snap && snap.flow && snap.snapshotId ? snap : null;
+  } catch (e) { return null; }
+}
+/**
+ * First paint: this browser's copy if it is based on the snapshot shipped with this page,
+ * otherwise the baked-in snapshot, otherwise the sample. The shared store (when this viewer
+ * can read it) then replaces it with the live copy.
+ */
 function loadDoc() {
-  try { const raw = localStorage.getItem(STORE_KEY); if (raw) return normalize(JSON.parse(raw)); } catch (e) { console.warn('Could not load saved flow', e); }
+  const snap = embeddedSnapshot();
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const based = localStorage.getItem('airtel-network-upgrade-ni:snapshot:v1') || '';
+      if (!snap || based === snap.snapshotId) return normalize(JSON.parse(raw));
+    }
+  } catch (e) { console.warn('Could not load saved flow', e); }
+  if (snap) {
+    try { localStorage.setItem('airtel-network-upgrade-ni:snapshot:v1', snap.snapshotId); } catch (e) { /* ignore */ }
+    try { return normalize(snap.flow); } catch (e) { /* fall through */ }
+  }
   return makeSample();
 }
 function setSaveState(cls, text) { const el = $('#saveState'); el.className = 'save-state edit-only ' + cls; el.lastElementChild.textContent = text; }
