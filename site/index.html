@@ -426,6 +426,119 @@ body.read-only #modeSeg, body.read-only .top-right > kbd, body.read-only .key-hi
 .key-hint{position:absolute;top:18px;left:var(--free-c);transform:translateX(-50%);z-index:25;padding:9px 16px;border-radius:12px;font-size:12.5px;color:var(--text-3);display:flex;gap:14px;align-items:center;white-space:nowrap;transition:opacity .8s var(--ease)}
 .key-hint span{display:flex;gap:6px;align-items:center}
 .key-hint.gone{opacity:0;pointer-events:none}
+
+/* ═══════════════════════════ CSS 10 · LANDING PAGE ═══════════════════════════ */
+.landing{position:absolute;inset:0;z-index:45;background:radial-gradient(1400px 700px at 50% -12%,rgba(228,0,0,.13),transparent 62%),var(--bg);
+  opacity:0;visibility:hidden;transform:scale(1);
+  transition:opacity calc(.6s*var(--spd)) var(--ease),transform calc(.75s*var(--spd)) var(--ease),visibility 0s linear calc(.75s*var(--spd))}
+.landing.show{opacity:1;visibility:visible;transition:opacity calc(.6s*var(--spd)) var(--ease),transform calc(.75s*var(--spd)) var(--ease)}
+.landing.leaving{opacity:0;transform:scale(1.06)}
+.landing::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1.3px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%)}
+.lp-amb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lp-amb i{position:absolute;border-radius:50%;animation:drift 24s ease-in-out infinite alternate;will-change:transform}
+.lp-amb i:nth-child(1){width:900px;height:900px;left:-380px;top:-12%;background:radial-gradient(circle,rgba(228,0,0,.20),transparent 62%)}
+.lp-amb i:nth-child(2){width:720px;height:720px;right:-300px;top:30%;background:radial-gradient(circle,rgba(20,184,166,.08),transparent 62%);animation-duration:30s}
+.lp-amb i:nth-child(3){width:620px;height:620px;left:36%;bottom:-360px;background:radial-gradient(circle,rgba(245,165,36,.07),transparent 62%);animation-duration:36s}
+@keyframes drift{to{transform:translate(70px,-50px) scale(1.12)}}
+.lp-scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.lp-scroller::-webkit-scrollbar{display:none}
+.lp-sec{position:relative;min-height:100%;display:flex;align-items:center;justify-content:center;padding:72px clamp(28px,7vw,140px)}
+.lp-in{width:100%;max-width:1280px;text-align:center;position:relative;z-index:1}
+.lp-eyebrow{font-size:13px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--text-3);margin-bottom:28px}
+.lp-h1{font-size:clamp(44px,5.6vw,104px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+.lp-h1.sm{font-size:clamp(36px,4.2vw,78px)}
+.lp-h2{font-size:clamp(30px,3.2vw,58px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.lp-h2.upper{text-transform:uppercase;letter-spacing:-.01em}
+.landing .hl{background:linear-gradient(90deg,#FF3B3B,#E40000 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lp-sub{margin:22px auto 0;max-width:920px;font-size:clamp(17px,1.35vw,24px);line-height:1.55;color:var(--text-2)}
+.evo{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,48px);margin-top:56px;flex-wrap:wrap}
+.evo-n{display:flex;align-items:center;gap:18px;font-size:clamp(17px,1.3vw,22px);font-weight:650;color:var(--text-2)}
+.evo-ic{width:clamp(68px,5vw,92px);aspect-ratio:1;border-radius:22px;display:flex;align-items:center;justify-content:center;background:#151515;border:1px solid #2e2e2e;color:var(--text-2)}
+.evo-n.to{color:var(--red-glow)}
+.evo-n.to .evo-ic{background:linear-gradient(160deg,rgba(228,0,0,.34),rgba(228,0,0,.08));border-color:rgba(255,59,59,.6);color:#fff;
+  box-shadow:0 0 0 6px rgba(228,0,0,.08),0 0 60px -6px rgba(228,0,0,.6);animation:evoPulse 2.6s ease-in-out infinite}
+@keyframes evoPulse{50%{box-shadow:0 0 0 12px rgba(228,0,0,.04),0 0 84px -4px rgba(228,0,0,.75)}}
+.evo-arrow{position:relative;width:clamp(100px,12vw,200px);height:2px;background:linear-gradient(90deg,#3a3a3a,var(--red))}
+.evo-arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:10px solid var(--red);border-right:0}
+.evo-arrow i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#FF3B3B;box-shadow:0 0 12px 3px rgba(255,59,59,.7);animation:evoDot 2.4s var(--ease-io) infinite}
+@keyframes evoDot{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+.lp-cap{margin-top:40px;font-size:clamp(16px,1.2vw,21px);color:var(--text-3)}
+.lp-quote{margin:20px auto 0;font-size:clamp(20px,1.7vw,30px);font-weight:650;color:#f2f2f2;letter-spacing:-.01em}
+.lp-ctas{margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lp-cta{height:60px;padding:0 30px 0 34px;border-radius:999px;background:var(--red);color:#fff;font-size:18px;font-weight:700;display:inline-flex;align-items:center;gap:12px;
+  box-shadow:0 14px 40px -10px rgba(228,0,0,.8),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .25s var(--ease),background .2s,box-shadow .25s}
+.lp-cta:hover{background:var(--red-glow);transform:translateY(-2px);box-shadow:0 18px 50px -10px rgba(255,59,59,.9)}
+.lp-cta svg{transition:transform .25s var(--ease)}.lp-cta:hover svg{transform:translateX(4px)}
+.lp-hint{font-size:12.5px;color:var(--text-4)}
+.lp-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--text-4);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:64px}
+.stat{position:relative;padding:8px 0}
+.stat-v{font-size:clamp(52px,6vw,108px);font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.stat-l{margin-top:14px;font-size:clamp(14px,1.05vw,19px);font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.lp-ticker{margin:72px auto 0;padding:20px 0;border-radius:999px;background:rgba(20,20,20,.8);border:1px solid #262626;box-shadow:0 20px 50px -24px #000;overflow:hidden}
+.lp-ticker .hb{padding:0 32px}
+.lp-ticker .hb-i{font-size:clamp(16px,1.2vw,21px)}
+/* horizontal bullets (landing + detail panel) */
+.hb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px}
+.hb-i{display:inline-flex;align-items:center;gap:.6em;font-weight:600;color:var(--text-2);white-space:nowrap}
+.hb-i strong{color:#fff}
+.hb-dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(255,59,59,.6);flex:none;display:inline-block}
+.hb-track{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hb-move{display:flex;align-items:center;width:max-content;animation:marquee var(--dur,24s) linear infinite}
+.hb-move > *{margin-right:2.2em}
+.hb-track:hover .hb-move{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.lp-hb{margin-top:48px}
+.lp-hb .hb{gap:18px 44px}
+.lp-hb .hb-i{font-size:clamp(20px,1.7vw,30px);color:#f2f2f2;font-weight:650}
+.lp-hb .hb-dot{width:9px;height:9px}
+.lp-hb .hb-track{padding:18px 0;border-radius:999px;border:1px solid #262626;background:rgba(20,20,20,.8)}
+.p-hb .hb{justify-content:flex-start;gap:10px 16px}
+.p-hb .hb-i{font-size:clamp(15px,.95vw,18px);color:#ededed}
+.p-hb .hb-track{border:1px solid #262626;border-radius:999px;padding:12px 0;background:#121212}
+/* charts */
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:24px;margin-top:52px;text-align:left}
+.chart-card{padding:26px 26px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(26,26,26,.92),rgba(16,16,16,.92));border:1px solid #262626;box-shadow:0 30px 60px -30px #000}
+.chart-t{text-align:center;font-size:clamp(17px,1.3vw,22px);font-weight:700;color:var(--red-glow);margin-bottom:4px}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-svg text{font-family:var(--font)}
+.chart-base{stroke:#2c2c2c;stroke-width:1}
+.chart-line{fill:none;stroke:#E40000;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
+  filter:drop-shadow(0 4px 10px rgba(228,0,0,.45));transition:stroke-dashoffset calc(1.8s*var(--spd)) var(--ease) .25s}
+.chart-area{opacity:0;transition:opacity 1s ease 1s}
+.chart-pt{opacity:0;transition:opacity .5s ease;transition-delay:calc(var(--k)*110ms + .6s)}
+.chart-pt circle{fill:#fff;stroke:#E40000;stroke-width:2.5}
+.chart-val{font-size:15px;font-weight:700;fill:#ededed;text-anchor:middle}
+.chart-x{font-size:12.5px;fill:#7c7c7c;text-anchor:middle}
+.rv.in .chart-line,.landing.static .chart-line{stroke-dashoffset:0}
+.rv.in .chart-pt,.landing.static .chart-pt,.rv.in .chart-area,.landing.static .chart-area{opacity:1}
+.chart-notes{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:7px;padding:14px 4px 0;border-top:1px solid #222}
+.chart-notes li{position:relative;padding-left:20px;font-size:clamp(13.5px,.95vw,16px);color:var(--text-2);line-height:1.45}
+.chart-notes li::before{content:"";position:absolute;left:3px;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--red)}
+.chart-empty{padding:40px;text-align:center;color:var(--text-4);font-size:13px}
+.lp-fig{margin:40px auto 0;max-width:1100px}
+.lp-fig img{width:100%;max-height:68vh;object-fit:contain;border-radius:18px;border:1px solid #2a2a2a;cursor:zoom-in;background:#111}
+.lp-fig figcaption{margin-top:12px;color:var(--text-3);font-size:14px}
+.lp-fig .ph{height:220px;border:1px dashed #333;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--text-4)}
+/* reveal on scroll (present); Configure preview shows everything at once */
+.landing:not(.static) .rv{opacity:0;transform:translateY(24px);transition:opacity calc(.9s*var(--spd)) var(--ease),transform calc(.9s*var(--spd)) var(--ease);transition-delay:calc(var(--d,0)*110ms*var(--spd))}
+.landing .rv.in{opacity:1;transform:none}
+.lp-dots{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
+.lp-dots button{width:8px;height:8px;border-radius:50%;background:#3a3a3a;transition:all .3s var(--ease)}
+.lp-dots button:hover{background:#777}
+.lp-dots button.on{background:var(--red);height:22px;border-radius:5px;box-shadow:0 0 10px rgba(255,59,59,.6)}
+.lp-off{display:none}
+.landing.off .lp-off{display:block;position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;padding:8px 14px;border-radius:10px;font-size:12.5px;color:var(--text-2);background:#1a1212;border:1px solid rgba(228,0,0,.4)}
+body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{display:none!important}
+.add-grid.three{grid-template-columns:repeat(3,1fr)}
+.ch-ed{border:1px solid #232323;border-radius:10px;padding:10px;margin-bottom:10px;background:#0e0e0e}
+.ch-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:8px}
+.ch-h span{display:flex;gap:6px;align-items:center}
+.inp.mono{font-family:var(--mono);font-size:12px}
+.insp-tabs .seg button{padding:0 6px;gap:5px;font-size:12px}
+@media (max-width:1500px){ .lp-sec{padding:56px 48px} .lp-ticker{margin-top:48px} .stat-grid{margin-top:44px} .evo{margin-top:40px} .lp-ctas{margin-top:36px} }
 </style>
 </head>
 <body class="mode-present">
@@ -505,6 +618,7 @@ body.read-only #modeSeg, body.read-only .top-right > kbd, body.read-only .key-hi
       <div class="dock-steps" id="dockSteps"></div>
       <button class="dock-btn primary" data-act="next" title="Next (→ / Space)"><span class="lbl">Next</span><span data-ic="chevR"></span></button>
       <span class="dock-sep"></span>
+      <button class="dock-btn ic" data-act="landing" id="dkHome" title="Landing page (H)"><span data-ic="home"></span></button>
       <button class="dock-btn ic" data-act="details" id="dkDetails" title="Show / hide detail panel"><span data-ic="panel"></span></button>
       <button class="dock-btn ic" data-act="overview" id="dkOverview" title="Overview (O)"><span data-ic="fit"></span></button>
       <button class="dock-btn ic" data-act="follow" id="dkFollow" title="Camera auto-follow"><span data-ic="target"></span></button>
@@ -520,6 +634,14 @@ body.read-only #modeSeg, body.read-only .top-right > kbd, body.read-only .key-hi
       <div class="panel-tabs" id="panelTabs"></div>
       <div class="panel-scroll"><div class="panel-body" id="panelBody"></div></div>
     </aside>
+
+    <!-- landing page (before the journey; live preview in Configure → Landing) -->
+    <div class="landing no-canvas" id="landing" aria-label="Landing page">
+      <div class="lp-amb" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="lp-scroller" id="lpScroller"></div>
+      <nav class="lp-dots" id="lpDots" aria-label="Sections"></nav>
+      <div class="lp-off">Landing page is turned off: Present mode starts directly in the journey</div>
+    </div>
   </div>
 
   <!-- ═══════════ INSPECTOR (Configure) ═══════════ -->
@@ -528,6 +650,7 @@ body.read-only #modeSeg, body.read-only .top-right > kbd, body.read-only .key-hi
       <div class="seg full" id="inspTabs">
         <button data-tab="block" class="on"><span data-ic="square" data-s="13"></span>Block</button>
         <button data-tab="flow"><span data-ic="list" data-s="13"></span>Flow</button>
+        <button data-tab="landing"><span data-ic="home" data-s="13"></span>Landing</button>
         <button data-tab="settings"><span data-ic="settings" data-s="13"></span>Settings</button>
       </div>
     </div>
@@ -610,6 +733,10 @@ const ICONS = {
   swap: '<path d="M7 4 3.5 7.5 7 11M3.5 7.5h14M17 13l3.5 3.5L17 20M20.5 16.5h-14"/>',
   checkBold: '<path d="m5.5 12.5 4.2 4.2L18.5 7.8"/>',
   hash: '<path d="M5 9h14M4 15h14M10.5 3.5 8.5 20.5M15.5 3.5l-2 17"/>',
+  home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  hbullets: '<circle cx="4" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><path d="M3 7.5h18M3 16.5h18" opacity=".35"/>',
+  chart: '<path d="M3.5 20.5h17"/><path d="m4 16 4.5-5 4 3 7-8"/><circle cx="19.5" cy="6" r="1.2"/>',
   tag: '<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a2 2 0 0 1 1.4.6l6.4 6.4a2 2 0 0 1 0 2.8l-6.9 6.9a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.4Z"/><circle cx="8.5" cy="8.5" r="1.4"/>',
   parallel: '<path d="M4 12h3.5M16.5 12H20M7.5 12c2.5 0 2.5-5.5 5-5.5h4M7.5 12c2.5 0 2.5 5.5 5 5.5h4"/>',
   logo: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m3.5 16 4.6-4.6a1.6 1.6 0 0 1 2.3 0l6.1 6.1M14 13l1.6-1.6a1.6 1.6 0 0 1 2.3 0l2.6 2.6"/>'
@@ -665,7 +792,8 @@ const ITEM_TYPES = {
   kpi:       { label: 'KPI',      icon: 'kpi' },
   callout:   { label: 'Callout',  icon: 'callout' },
   divider:   { label: 'Divider',  icon: 'divider' },
-  tags:      { label: 'Tags',     icon: 'tag' }
+  tags:      { label: 'Tags',     icon: 'tag' },
+  hbullets:  { label: 'Bullets row', icon: 'hbullets' }
 };
 function newItem(type) {
   const base = { id: uid('i'), type };
@@ -676,6 +804,7 @@ function newItem(type) {
     case 'image': return { ...base, src: '', caption: '' };
     case 'kpi': return { ...base, value: '99.9%', label: 'Uptime' };
     case 'callout': return { ...base, variant: 'info', title: 'Note', text: 'Callout text.' };
+    case 'hbullets': return { ...base, items: 'Automated\nZero-touch\nGoverned', scroll: false };
     case 'tags': return { ...base, tags: [
       { id: uid('t'), text: 'Automated', color: '#E40000' },
       { id: uid('t'), text: 'CMS', color: '#3B82F6' },
@@ -762,7 +891,8 @@ function makeSample() {
   return {
     version: 1,
     settings: { title: 'Network Upgrade – NI', logo: '', speed: 'normal', follow: true, showNumbers: true, showProgress: true, snap: true },
-    blocks, edges, order: blocks.map(b => b.id)
+    blocks, edges, order: blocks.map(b => b.id),
+    landing: defaultLanding()
   };
 }
 
@@ -790,6 +920,7 @@ function normalize(d) {
   });
   const ord = Array.isArray(d.order) ? d.order : out.blocks.map(b => b.id);
   out.order = [...new Set(ord.filter(id => ids.has(id)))];
+  out.landing = normalizeLanding(d.landing);
   return out;
 }
 
@@ -798,6 +929,7 @@ const ui = {
   mode: 'present', cur: 0, sel: null,            // sel = {type:'block'|'edge', id}
   tab: 'block', connect: false, connectFrom: null,
   panelOpen: false, panelTab: 0, preview: true, overview: false,
+  view: 'landing',                                // present mode: 'landing' page or the 'journey' canvas
   arriving: new Set(), navToken: 0
 };
 const byId = id => doc.blocks.find(b => b.id === id);
@@ -1260,8 +1392,11 @@ function renderHeader() {
   document.title = s.title || 'Process';
   $('#subText').textContent = ui.mode === 'edit' ? 'Configure · changes save automatically' : 'Process walkthrough';
   const curName = cur.length > 1 ? cur.map(b => b.heading).join('  ∥  ') : cur[0] ? cur[0].heading : '';
-  $('#counter').innerHTML = n ? `Step <b>${ui.cur + 1}</b> / ${n}${curName && ui.mode === 'present' ? `<span class="cur-name" title="${esc(curName)}">${cur.length > 1 ? '<span class="par-tag" style="margin-right:8px">PARALLEL</span>' : ''}${esc(curName)}</span>` : ''}` : 'No steps in sequence';
-  $('#progressFill').style.width = n ? ((ui.cur + 1) / n * 100) + '%' : '0%';
+  if (onLanding()) {
+    $('#counter').innerHTML = `Journey overview<span class="cur-name">${n} steps · press <kbd>Enter</kbd> to start</span>`;
+    $('#progressFill').style.width = '0%';
+  } else $('#counter').innerHTML = n ? `Step <b>${ui.cur + 1}</b> / ${n}${curName && ui.mode === 'present' ? `<span class="cur-name" title="${esc(curName)}">${cur.length > 1 ? '<span class="par-tag" style="margin-right:8px">PARALLEL</span>' : ''}${esc(curName)}</span>` : ''}` : 'No steps in sequence';
+  if (!onLanding()) $('#progressFill').style.width = n ? ((ui.cur + 1) / n * 100) + '%' : '0%';
   document.body.classList.toggle('no-progress', !s.showProgress);
   document.body.classList.toggle('hide-numbers', !s.showNumbers);
   document.documentElement.style.setProperty('--spd', SPEEDS[s.speed] || 1);
@@ -1271,7 +1406,7 @@ function renderHeader() {
   renderLogo();
 }
 function renderAll() {
-  renderBlocks(); renderEdges(); applyStates(); renderHeader();
+  renderBlocks(); renderEdges(); applyStates(); renderHeader(); syncLanding();
   if (ui.mode === 'present') renderPresentUi(); else refreshPreview();
 }
 
@@ -1287,6 +1422,7 @@ function itemHtml(it) {
     case 'callout': { const v = ['info', 'risk', 'note'].includes(it.variant) ? it.variant : 'info';
       return `<div class="callout ${v}"><div class="co-ic">${icon(v === 'risk' ? 'warning' : v === 'note' ? 'note' : 'info', 18)}</div><div>${it.title ? `<div class="co-t">${esc(it.title)}</div>` : ''}<div class="co-x">${md(it.text)}</div></div></div>`; }
     case 'divider': return `<hr class="p-div">`;
+    case 'hbullets': return `<div class="p-hb">${hbHtml(it.items, it.scroll)}</div>`;
     case 'tags': return `<div class="p-tags">${(Array.isArray(it.tags) ? it.tags : []).filter(t => String(t.text || '').trim())
       .map(t => `<span class="p-tag" style="--tc:${safeColor(t.color)}"><i></i>${esc(t.text)}</span>`).join('')}</div>`;
   }
@@ -1468,7 +1604,7 @@ async function goTo(idx, { edge = null } = {}) {
   renderPresentUi();
 }
 const next = () => goTo(ui.cur + 1);
-const prev = () => goTo(ui.cur - 1);
+const prev = () => (ui.cur <= 0 && doc.landing.enabled) ? showLanding(true) : goTo(ui.cur - 1);
 
 /** Re-centre on the active stage without changing step (mode switch, resize, overview exit). */
 function focusActive(instant = false) {
@@ -1503,7 +1639,8 @@ function toggleFullscreen() {
 function renderPresentUi() {
   if (ui.mode !== 'present') return;
   const st = stages(), n = st.length, act = st[ui.cur] || [], sm = stageMap();
-  $('[data-act="prev"]', $('#dock')).disabled = ui.cur <= 0 || !n;
+  $('[data-act="prev"]', $('#dock')).disabled = (ui.cur <= 0 && !doc.landing.enabled) || !n;
+  $('#dkHome').style.display = doc.landing.enabled ? '' : 'none';
   $('[data-act="next"]', $('#dock')).disabled = ui.cur >= n - 1 || !n;
   $('#dockSteps').innerHTML = st.map((ids, i) => {
     const title = ids.map(id => { const bb = byId(id); return stepLabel(bb) + ' · ' + bb.heading; }).join('  ∥  ');
@@ -1552,7 +1689,7 @@ $('#dock').addEventListener('click', e => {
   const st = e.target.closest('[data-step]'); if (st) return goTo(+st.dataset.step);
   const b = e.target.closest('[data-act]'); if (!b) return;
   ({
-    prev, next, overview: toggleOverview, details: () => togglePanel(), fullscreen: toggleFullscreen,
+    prev, next, overview: toggleOverview, details: () => togglePanel(), fullscreen: toggleFullscreen, landing: () => showLanding(),
     follow: () => { doc.settings.follow = !doc.settings.follow; History.commit('follow'); renderPresentUi(); toast('Camera auto-follow ' + (doc.settings.follow ? 'on' : 'off')); if (doc.settings.follow) focusActive(); }
   })[b.dataset.act]?.();
 });
@@ -1573,6 +1710,302 @@ $('#panel').addEventListener('click', e => {
 });
 
 /* ═══════════════════════════════════════════════════════════════════════
+   JS 7b · LANDING PAGE (shown before the journey; every section is configurable)
+   doc.landing = { enabled, sections: [ {id, type, ...fields} ] }
+   ═══════════════════════════════════════════════════════════════════════ */
+const LANDING_TYPES = {
+  hero:     { label: 'Hero',         icon: 'home' },
+  stats:    { label: 'Stats',        icon: 'hash' },
+  charts:   { label: 'Charts',       icon: 'chart' },
+  hbullets: { label: 'Bullets row',  icon: 'hbullets' },
+  image:    { label: 'Image',        icon: 'image' },
+  cta:      { label: 'Call to action', icon: 'arrowR' }
+};
+const LANDING_ICONS = ['user', 'target', 'people', 'router', 'server', 'cloud', 'shield', 'check', 'tower', 'document', 'calendar', 'warning'];
+function newChart(title = 'New chart', data = 'Jan | 120\nFeb | 160\nMar | 210', notes = '') { return { id: uid('c'), title, data, notes }; }
+function newSection(type) {
+  const id = uid('ls');
+  switch (type) {
+    case 'hero': return { id, type, eyebrow: 'Network Change Execution', title: 'The Evolution to', highlight: 'Zero-Touch Change',
+      subtitle: 'Planning to RFS · Network Upgrade (NI) Journey', fromLabel: 'Manual', fromIcon: 'user', toLabel: 'Autonomous', toIcon: 'target',
+      caption: 'From manual change execution to governed, autonomous operations',
+      quote: 'Automation must move from assistance to ownership', quoteHighlight: 'ownership', cta: 'Start Journey' };
+    case 'stats': return { id, type, title: 'Operation at scale –', highlight: 'with control',
+      subtitle: 'Every month, our teams successfully manage and execute operations across a large, complex ecosystem.',
+      items: '242 | Activities\n10,000+ | CRQs\n12 | Circles',
+      ticker: 'Node Insertion\nCard Addition\nBack-to-back Link Addition\nNNI Upgrade\nLink / Ring Upgrade', tickerScroll: true };
+    case 'charts': return { id, type, title: 'Scale through', highlight: 'automation', subtitle: 'Monthly volumes delivered across the network upgrade journey.', charts: [newChart()] };
+    case 'hbullets': return { id, type, title: 'Key outcomes', items: 'First point\nSecond point\nThird point', scroll: false };
+    case 'image': return { id, type, title: '', src: '', caption: '' };
+    case 'cta': return { id, type, title: 'From plan to RFS,', highlight: 'end to end', subtitle: 'Walk through every step of the Network Upgrade (NI) journey.', cta: 'Start Journey' };
+  }
+  return null;
+}
+function defaultLanding() {
+  const hero = newSection('hero'), stats = newSection('stats'), charts = newSection('charts'), hb = newSection('hbullets'), cta = newSection('cta');
+  charts.charts = [
+    newChart('NI Count – IP & Packet',
+      "Avg 23-24 | 657\nAvg 24-25 | 1070\nAvg 25-26 | 1253\nApr'26 | 1256\nMay'26 | 1540\nJun'26 | 1546\nJul'26 | 1617\nAug'26 | 1899\nSep'26 | 1772",
+      'New POP integration increased ~2.5x (600 to 1,900 / month)\nAutomated: T4 config through RPA, and NI-T5 Ciena, Cisco & Nokia + CEN through InfraSol\nInflow = Outflow, no pendency'),
+    newChart('Link / Ring Upgrade Activities',
+      "2024-2025 | 907\n2025-2026 | 1140\nApr'26 | 1329\nMay'26 | 2398\nJun'26 | 1644\nJul'26 | 1990\nAug'26 | 1963\nSep'26 | 2119",
+      'Upgrade activities 2x (900 to 1,900)\n<7 days closure increased from 42% to 67%')
+  ];
+  hb.items = 'New POP integration ~2.5x\nUpgrade activities 2x\n<7-day closure 42% → 67%\nInflow = Outflow, no pendency';
+  return { enabled: true, sections: [hero, stats, charts, hb, cta] };
+}
+function normalizeLanding(l) {
+  if (!l || typeof l !== 'object' || !Array.isArray(l.sections)) return defaultLanding();
+  return {
+    enabled: l.enabled !== false,
+    sections: l.sections.filter(x => x && LANDING_TYPES[x.type]).map(x => {
+      const base = newSection(x.type), o = { ...base, ...x, id: String(x.id || base.id) };
+      if (x.type === 'charts') o.charts = (Array.isArray(x.charts) ? x.charts : []).map(c => ({ ...newChart(), ...c, id: String(c.id || uid('c')) }));
+      return o;
+    })
+  };
+}
+const onLanding = () => ui.mode === 'present' && ui.view === 'landing' && doc.landing.enabled;
+
+/* ---- helpers ---- */
+const splitLines = t => String(t || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+const pairs = t => splitLines(t).map(l => { const i = l.lastIndexOf('|'); return i < 0 ? [l, ''] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
+/** Horizontal bullets: items in one row with red dot separators; `scroll` turns it into a ticker. */
+function hbHtml(items, scroll) {
+  const list = splitLines(items); if (!list.length) return '';
+  const row = list.map(t => `<span class="hb-i"><i class="hb-dot"></i>${inlineMd(esc(t))}</span>`).join('');
+  return scroll
+    ? `<div class="hb-track" style="--dur:${Math.max(16, list.length * 5)}s"><div class="hb-move">${row}${row}</div></div>`
+    : `<div class="hb">${row}</div>`;
+}
+function titleHtml(s, cls = 'lp-h2') {
+  return `<h2 class="${cls} rv">${esc(s.title)}${s.highlight ? ` <span class="hl">${esc(s.highlight)}</span>` : ''}</h2>`;
+}
+/** Smooth line chart (Catmull-Rom → Bézier), animated draw, value labels. Pure SVG, no library. */
+function chartSvg(points) {
+  const vals = points.map(p => parseFloat(String(p[1]).replace(/[^\d.\-]/g, ''))).map(v => isFinite(v) ? v : 0);
+  if (!vals.length) return '<div class="chart-empty">Add data: one “label | value” per line</div>';
+  const W = 640, H = 300, pl = 40, pr = 40, pt = 48, pb = 48;
+  const min = Math.min(...vals), max = Math.max(...vals), span = (max - min) || Math.abs(max) || 1;
+  const lo = min - span * .3, hi = max + span * .15;
+  const xs = vals.map((_, i) => vals.length === 1 ? W / 2 : pl + i * (W - pl - pr) / (vals.length - 1));
+  const ys = vals.map(v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb));
+  const r = n => Math.round(n * 10) / 10;
+  let d = `M${r(xs[0])},${r(ys[0])}`;
+  for (let i = 0; i < vals.length - 1; i++) {
+    const x0 = xs[i - 1] ?? xs[i], y0 = ys[i - 1] ?? ys[i], x3 = xs[i + 2] ?? xs[i + 1], y3 = ys[i + 2] ?? ys[i + 1];
+    d += ` C${r(xs[i] + (xs[i + 1] - x0) / 6)},${r(ys[i] + (ys[i + 1] - y0) / 6)} ${r(xs[i + 1] - (x3 - xs[i]) / 6)},${r(ys[i + 1] - (y3 - ys[i]) / 6)} ${r(xs[i + 1])},${r(ys[i + 1])}`;
+  }
+  const gid = uid('g'), base = H - pb;
+  const area = `${d} L${r(xs[xs.length - 1])},${base} L${r(xs[0])},${base} Z`;
+  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E40000" stop-opacity=".28"/><stop offset="1" stop-color="#E40000" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${pl - 16}" y1="${base}" x2="${W - pr + 16}" y2="${base}" class="chart-base"/>
+    <path d="${area}" fill="url(#${gid})" class="chart-area"/>
+    <path d="${d}" pathLength="1" class="chart-line"/>
+    ${vals.map((v, i) => `<g class="chart-pt" style="--k:${i}"><circle cx="${r(xs[i])}" cy="${r(ys[i])}" r="5.5"/>
+      <text x="${r(xs[i])}" y="${r(ys[i] - 15)}" class="chart-val">${esc(points[i][1])}</text>
+      <text x="${r(xs[i])}" y="${H - 16}" class="chart-x">${esc(points[i][0])}</text></g>`).join('')}
+  </svg>`;
+}
+function sectionHtml(s, i) {
+  let d = 0; const rv = () => `rv" style="--d:${d++}`;
+  const open = `<section class="lp-sec lp-${s.type}" data-sec="${i}" data-id="${s.id}"><div class="lp-in">`;
+  switch (s.type) {
+    case 'hero': {
+      let q = esc(s.quote || '');
+      if (s.quoteHighlight) { const h = esc(s.quoteHighlight), at = q.indexOf(h); if (at >= 0) q = q.slice(0, at) + `<span class="hl">${h}</span>` + q.slice(at + h.length); }
+      return open + `
+        ${s.eyebrow ? `<div class="lp-eyebrow ${rv()}">${esc(s.eyebrow)}</div>` : ''}
+        <h1 class="lp-h1 ${rv()}">${esc(s.title)}${s.highlight ? `<br><span class="hl">${esc(s.highlight)}</span>` : ''}</h1>
+        ${s.subtitle ? `<p class="lp-sub ${rv()}">${esc(s.subtitle)}</p>` : ''}
+        ${s.fromLabel || s.toLabel ? `<div class="evo ${rv()}">
+          <div class="evo-n"><div class="evo-ic">${icon(s.fromIcon, 30, 1.6)}</div><span>${esc(s.fromLabel)}</span></div>
+          <div class="evo-arrow"><i></i></div>
+          <div class="evo-n to"><div class="evo-ic">${icon(s.toIcon, 30, 1.6)}</div><span>${esc(s.toLabel)}</span></div></div>` : ''}
+        ${s.caption ? `<p class="lp-cap ${rv()}">${esc(s.caption)}</p>` : ''}
+        ${s.quote ? `<blockquote class="lp-quote ${rv()}">“${q}”</blockquote>` : ''}
+        <div class="lp-ctas ${rv()}"><button class="lp-cta" data-act="start">${esc(s.cta || 'Start Journey')}${icon('arrowR', 19, 2.2)}</button><span class="lp-hint"><kbd>Enter</kbd> to begin · <kbd>↓</kbd> to explore</span></div>
+      </div><div class="lp-scroll" aria-hidden="true">${icon('down', 18)}</div></section>`;
+    }
+    case 'stats': {
+      const items = pairs(s.items);
+      return open + titleHtml(s, 'lp-h2 upper') + (s.subtitle ? `<p class="lp-sub ${rv()}">${esc(s.subtitle)}</p>` : '') + `
+        <div class="stat-grid n${items.length}">${items.map(([v, l]) => `<div class="stat ${rv()}"><div class="stat-v" data-count="${esc(v)}">${esc(v)}</div><div class="stat-l">${esc(l)}</div></div>`).join('')}</div>
+        ${splitLines(s.ticker).length ? `<div class="lp-ticker ${rv()}">${hbHtml(s.ticker, s.tickerScroll)}</div>` : ''}
+      </div></section>`;
+    }
+    case 'charts': {
+      const cs = s.charts || [];
+      return open + titleHtml(s) + (s.subtitle ? `<p class="lp-sub ${rv()}">${esc(s.subtitle)}</p>` : '') + `
+        <div class="chart-grid n${cs.length}">${cs.map(c => `<div class="chart-card ${rv()}">
+          <div class="chart-t">${esc(c.title)}</div>${chartSvg(pairs(c.data))}
+          ${splitLines(c.notes).length ? `<ul class="chart-notes">${splitLines(c.notes).map(n => `<li>${inlineMd(esc(n))}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>
+      </div></section>`;
+    }
+    case 'hbullets':
+      return open + (s.title ? `<h2 class="lp-h2 ${rv()}">${esc(s.title)}</h2>` : '') + `<div class="lp-hb ${rv()}">${hbHtml(s.items, s.scroll)}</div></div></section>`;
+    case 'image': {
+      const src = safeSrc(s.src);
+      return open + (s.title ? `<h2 class="lp-h2 ${rv()}">${esc(s.title)}</h2>` : '') +
+        `<figure class="lp-fig ${rv()}">${src ? `<img src="${esc(src)}" alt="${esc(s.caption || s.title)}" data-zoom>` : `<div class="ph">${icon('image')}No image yet: upload one in Configure → Landing</div>`}${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure></div></section>`;
+    }
+    case 'cta':
+      return open + `<h2 class="lp-h1 sm ${rv()}">${esc(s.title)}${s.highlight ? ` <span class="hl">${esc(s.highlight)}</span>` : ''}</h2>
+        ${s.subtitle ? `<p class="lp-sub ${rv()}">${esc(s.subtitle)}</p>` : ''}
+        <div class="lp-ctas ${rv()}"><button class="lp-cta" data-act="start">${esc(s.cta || 'Start Journey')}${icon('arrowR', 19, 2.2)}</button></div></div></section>`;
+  }
+  return '';
+}
+
+/* ---- render / show / hide ---- */
+let landingObserver = null, landingSig = '';
+function renderLanding(force = false) {
+  const L = doc.landing, sc = $('#lpScroller');
+  const sig = JSON.stringify(L) + '|' + ui.mode;
+  if (!force && sig === landingSig) return;
+  landingSig = sig;
+  const top = sc.scrollTop;
+  sc.innerHTML = L.sections.length ? L.sections.map(sectionHtml).join('')
+    : `<section class="lp-sec"><div class="lp-in"><p class="lp-sub">The landing page has no sections. Add some in Configure → Landing.</p></div></section>`;
+  $('#lpDots').innerHTML = L.sections.length > 1 ? L.sections.map((s, i) => `<button data-lsec="${i}" title="${esc(LANDING_TYPES[s.type].label)}"></button>`).join('') : '';
+  sc.scrollTop = force ? 0 : top;
+  if (landingObserver) landingObserver.disconnect();
+  if (ui.mode === 'edit') { $$('.rv', sc).forEach(el => el.classList.add('in')); updateLandingDots(); return; }
+  landingObserver = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); landingObserver.unobserve(en.target);
+    en.target.querySelectorAll('.stat-v[data-count]').forEach(countUp);
+    if (en.target.matches('.stat-v[data-count]')) countUp(en.target);
+  }), { root: sc, threshold: .2 });
+  $$('.rv', sc).forEach(el => landingObserver.observe(el));
+  updateLandingDots();
+}
+/** Animate "10,000+" from 0 → 10,000 keeping prefix / suffix / separators. */
+function countUp(el) {
+  const raw = el.dataset.count, m = raw.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
+  if (!m || el._counted) return; el._counted = true;
+  const target = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, comma = m[2].includes(',');
+  const fmt = v => { const s = v.toFixed(dec); return comma ? Number(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : s; };
+  const t0 = performance.now(), dur = 1600 * speed();
+  const step = now => { const p = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = m[1] + fmt(target * e) + m[3]; if (p < 1) requestAnimationFrame(step); else el.textContent = raw; };
+  requestAnimationFrame(step);
+}
+function landingSections() { return $$('#lpScroller .lp-sec'); }
+function landingIndex() {
+  const sc = $('#lpScroller'), secs = landingSections(); let cur = 0;
+  secs.forEach((s, i) => { if (s.offsetTop <= sc.scrollTop + sc.clientHeight * .4) cur = i; });
+  return cur;
+}
+function updateLandingDots() { const i = landingIndex(); $$('#lpDots button').forEach((b, k) => b.classList.toggle('on', k === i)); }
+function scrollToSection(i) { const s = landingSections()[i]; if (s) $('#lpScroller').scrollTo({ top: s.offsetTop, behavior: 'smooth' }); }
+/** Show / hide the landing overlay to match the current mode, view and inspector tab. */
+function syncLanding() {
+  const el = $('#landing');
+  const vis = ui.mode === 'present' ? onLanding() : ui.tab === 'landing';
+  el.classList.toggle('show', vis);
+  el.classList.toggle('static', ui.mode === 'edit');
+  el.classList.toggle('off', ui.mode === 'edit' && !doc.landing.enabled);
+  document.body.classList.toggle('view-landing', vis);
+  if (vis) renderLanding();
+}
+/** Present: next / previous landing section; past the last one the journey starts. */
+function landingStep(dir) {
+  const i = landingIndex(), n = landingSections().length;
+  if (dir > 0 && i >= n - 1) return startJourney();
+  scrollToSection(clamp(i + dir, 0, n - 1));
+}
+/** Cinematic hand-off: landing fades out, camera starts on the whole flow and glides into step 1. */
+function startJourney() {
+  if (!onLanding()) return;
+  const sp = speed(), el = $('#landing');
+  ui.view = 'journey'; ui.cur = 0; ui.overview = false; ui.arriving = new Set(); cancelPulses();
+  el.classList.add('leaving'); document.body.classList.remove('view-landing');
+  setTimeout(() => { el.classList.remove('show', 'leaving'); }, 750 * sp);
+  camTo(fitTarget(), 0);
+  applyStates(); renderHeader(); renderPresentUi(); wake(); saveUi();
+  setTimeout(() => {
+    if (ui.view !== 'journey' || ui.mode !== 'present') return;
+    const ps = panelBlocks();
+    camTo(focusTarget(activeIds().map(byId).filter(Boolean), ps.length > 0), 1400 * sp);
+    if (ps.length) setTimeout(() => { if (ui.view === 'journey' && ui.mode === 'present' && !ui.panelOpen) { openPanel(ps, true); ui.panelOpen = true; renderPresentUi(); } }, 900 * sp);
+  }, 380 * sp);
+}
+/** Back to the landing page (from step 1, the Home dock button, the H key or the logo). */
+function showLanding(atEnd = false) {
+  if (!doc.landing.enabled || ui.mode !== 'present') return;
+  cancelPulses(); ui.arriving = new Set();
+  if (ui.panelOpen) { closePanelEl(); ui.panelOpen = false; }
+  ui.view = 'landing'; landingSig = '';
+  syncLanding(); renderHeader(); saveUi();
+  const sc = $('#lpScroller'); sc.scrollTop = atEnd ? sc.scrollHeight : 0;
+  if (atEnd) $$('.rv', sc).forEach(el => el.classList.add('in'));
+  updateLandingDots();
+}
+$('#landing').addEventListener('click', e => {
+  if (e.target.closest('[data-act="start"]')) { if (ui.mode === 'present') startJourney(); else toast('Start Journey works in Present mode'); return; }
+  const dot = e.target.closest('[data-lsec]'); if (dot) return scrollToSection(+dot.dataset.lsec);
+  const img = e.target.closest('img[data-zoom]'); if (img) openLightbox(img.src, img.alt);
+});
+$('#lpScroller').addEventListener('scroll', debounce(updateLandingDots, 60));
+
+/* ---- Configure → Landing tab ---- */
+function landingInspector() {
+  const L = doc.landing, n = L.sections.length;
+  const f = (s, k, label, ph = '') => `<label class="field"><span>${label}</span><input class="inp" data-lf="${k}" value="${esc(s[k])}" placeholder="${esc(ph)}"></label>`;
+  const ta = (s, k, label, rows = 3, hint = '') => `<label class="field"><span>${label}</span><textarea class="inp" rows="${rows}" data-lf="${k}">${esc(s[k])}</textarea></label>${hint ? `<p class="hint">${hint}</p>` : ''}`;
+  const sel = (s, k, label) => `<label class="field grow"><span>${label}</span><select class="inp" data-lf="${k}">${LANDING_ICONS.map(o => `<option value="${o}"${s[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select></label>`;
+  const swr = (s, k, label) => `<div class="sw-row" data-act="ls-toggle" data-k="${k}"><span class="grow">${label}</span>${sw(!!s[k], 'ls-toggle', `data-k="${k}"`)}</div>`;
+  const body = s => {
+    switch (s.type) {
+      case 'hero': return f(s, 'eyebrow', 'Eyebrow') + f(s, 'title', 'Title') + f(s, 'highlight', 'Highlighted line (red)') + f(s, 'subtitle', 'Subtitle') +
+        `<div class="row">${f(s, 'fromLabel', 'From').replace('class="field"', 'class="field grow"')}${sel(s, 'fromIcon', 'Icon')}</div>` +
+        `<div class="row">${f(s, 'toLabel', 'To').replace('class="field"', 'class="field grow"')}${sel(s, 'toIcon', 'Icon')}</div>` +
+        f(s, 'caption', 'Caption') + f(s, 'quote', 'Quote') + f(s, 'quoteHighlight', 'Word to highlight in the quote') + f(s, 'cta', 'Button label');
+      case 'stats': return f(s, 'title', 'Title') + f(s, 'highlight', 'Highlighted words (red)') + ta(s, 'subtitle', 'Subtitle', 2) +
+        ta(s, 'items', 'Stats', 4, 'One per line: <code>value | label</code>, e.g. <code>10,000+ | CRQs</code>. Numbers count up on screen.') +
+        ta(s, 'ticker', 'Ticker items (one per line)', 4) + swr(s, 'tickerScroll', 'Scroll the ticker');
+      case 'charts': return f(s, 'title', 'Title') + f(s, 'highlight', 'Highlighted words (red)') + ta(s, 'subtitle', 'Subtitle', 2) +
+        (s.charts || []).map((c, ci) => `<div class="ch-ed" data-cidx="${ci}"><div class="ch-h"><span>${icon('chart', 13)} Chart ${ci + 1}</span><button class="btn ghost icon xs danger" data-act="ch-del" title="Remove chart">${icon('trash', 13)}</button></div>
+          <label class="field"><span>Chart title</span><input class="inp" data-chf="title" value="${esc(c.title)}"></label>
+          <label class="field"><span>Data: <code>label | value</code> per line</span><textarea class="inp mono" rows="6" data-chf="data">${esc(c.data)}</textarea></label>
+          <label class="field"><span>Notes (one per line)</span><textarea class="inp" rows="3" data-chf="notes">${esc(c.notes)}</textarea></label></div>`).join('') +
+        ((s.charts || []).length < 3 ? `<button class="btn xs" data-act="ch-add" style="margin-bottom:12px">${icon('plus', 13)}Add chart</button>` : '');
+      case 'hbullets': return f(s, 'title', 'Title') + ta(s, 'items', 'Items (one per line)', 4, 'Shown side by side, separated by red dots.') + swr(s, 'scroll', 'Scroll as a ticker');
+      case 'image': { const src = safeSrc(s.src), isData = /^data:/.test(s.src || '');
+        return f(s, 'title', 'Title', 'Optional') + `<div class="img-row"><div class="img-prev" style="${src ? `background-image:url('${esc(src)}')` : ''}"></div>
+          <div class="row" style="flex-wrap:wrap"><button class="btn xs" data-act="ls-img-up">${icon('upload', 13)}${s.src ? 'Replace' : 'Upload'}</button>
+          ${s.src ? `<button class="btn xs ghost danger" data-act="ls-img-rm">${icon('trash', 13)}Remove</button>` : ''}</div></div>
+          <label class="field"><span>…or image URL</span><input class="inp" data-lf="src" value="${isData || /^\/_blob\//.test(s.src || '') ? '' : esc(s.src)}" placeholder="${s.src ? 'Uploaded image' : 'https://…'}"></label>` + f(s, 'caption', 'Caption', 'Optional'); }
+      case 'cta': return f(s, 'title', 'Title') + f(s, 'highlight', 'Highlighted words (red)') + f(s, 'subtitle', 'Subtitle') + f(s, 'cta', 'Button label');
+    }
+    return '';
+  };
+  return `<div class="sec">
+    <div class="sw-row" data-act="land-toggle"><span class="grow">Show landing page<small>Present mode opens here; “Start Journey” moves into the flow</small></span>${sw(L.enabled, 'land-toggle')}</div>
+    <p class="hint" style="margin:6px 0 0">The canvas shows a live preview while this tab is open. Present mode keys: <kbd>↓</kbd> next section, <kbd>Enter</kbd> start journey, <kbd>H</kbd> back to this page.</p>
+  </div>
+  <div class="sec"><div class="sec-h"><h4>Sections</h4><span class="sp"></span><span style="font-size:11.5px;color:var(--text-4)">${n}</span></div>
+    <div class="ci-list" id="lsList">${L.sections.map((s, i) => `<div class="ci ls" data-id="${s.id}">
+      <div class="ci-head"><span class="grip" data-grip title="Drag to reorder">${icon('grip', 15)}</span>
+        <span class="ci-type">${icon(LANDING_TYPES[s.type].icon, 14)}${LANDING_TYPES[s.type].label}</span><span class="sp"></span>
+        <button class="btn ghost icon xs" data-act="ls-go" title="Show in preview">${icon('eye', 14)}</button>
+        <button class="btn ghost icon xs" data-act="ls-up" ${i === 0 ? 'disabled' : ''} title="Move up">${icon('up', 14)}</button>
+        <button class="btn ghost icon xs" data-act="ls-down" ${i === n - 1 ? 'disabled' : ''} title="Move down">${icon('down', 14)}</button>
+        <button class="btn ghost icon xs danger" data-act="ls-del" title="Remove section">${icon('trash', 14)}</button></div>
+      <div class="ci-body">${body(s)}</div></div>`).join('')}</div>
+    <div class="add-grid three">${Object.entries(LANDING_TYPES).map(([k, t]) => `<button data-act="ls-add" data-v="${k}">${icon(t.icon, 16)}${t.label}</button>`).join('')}</div>
+    <button class="btn xs ghost" data-act="ls-reset" style="margin-top:12px">${icon('reset', 13)}Restore default landing page</button>
+  </div>`;
+}
+const landingSec = el => { const c = el.closest('.ls'); return c ? doc.landing.sections.find(s => s.id === c.dataset.id) : null; };
+function previewSection(id) {
+  if (ui.mode !== 'edit' || ui.tab !== 'landing') return;
+  const i = doc.landing.sections.findIndex(s => s.id === id); if (i >= 0) requestAnimationFrame(() => scrollToSection(i));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
    JS 8 · EDITOR (mode switch, canvas interaction, toolbar, inspector)
    ═══════════════════════════════════════════════════════════════════════ */
 function setMode(m) {
@@ -1587,9 +2020,12 @@ function setMode(m) {
   requestAnimationFrame(() => {                       // wait for layout (inspector width) before camera math
     if (m === 'present') {
       ui.sel = null;
-      const ps = panelBlocks(); ui.panelTab = 0;
-      if (ps.length) { openPanel(ps, true); ui.panelOpen = true; }
-      focusActive(); wake();
+      if (onLanding()) { landingSig = ''; syncLanding(); focusActive(true); }
+      else {
+        const ps = panelBlocks(); ui.panelTab = 0;
+        if (ps.length) { openPanel(ps, true); ui.panelOpen = true; }
+        focusActive(); wake();
+      }
     } else {
       if (!ui.sel && activeId()) ui.sel = { type: 'block', id: activeId() };
       renderInspector();
@@ -1599,7 +2035,7 @@ function setMode(m) {
   renderHeader(); renderLogo(); saveUi();
 }
 $('#modeSeg').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
-$('#logoSlot').addEventListener('click', () => { if (ui.mode === 'edit') uploadLogo(); });
+$('#logoSlot').addEventListener('click', () => { if (ui.mode === 'edit') uploadLogo(); else if (!onLanding()) showLanding(); });
 
 function select(type, id) {
   ui.sel = type ? { type, id } : null;
@@ -1843,7 +2279,8 @@ async function uploadLogo() {
 
 /* ---- inspector rendering ---- */
 const insp = $('#inspBody');
-$('#inspTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; ui.tab = b.dataset.tab; renderInspector(); });
+$('#inspTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; ui.tab = b.dataset.tab; renderInspector(); syncLanding(); });
+insp.addEventListener('focusin', e => { const c = e.target.closest('.ls'); if (c && c.dataset.id !== insp._lsFocus) { insp._lsFocus = c.dataset.id; previewSection(c.dataset.id); } });
 const sw = (on, act, extra = '') => `<button class="switch${on ? ' on' : ''}" role="switch" aria-checked="${!!on}" data-act="${act}" ${extra}></button>`;
 
 function renderInspector() {
@@ -1855,8 +2292,10 @@ function renderInspector() {
     const e = ui.sel && ui.sel.type === 'edge' ? edgeById(ui.sel.id) : null;
     insp.innerHTML = b ? blockInspector(b) : e ? edgeInspector(e) : emptyInspector();
   } else if (ui.tab === 'flow') insp.innerHTML = flowInspector();
+  else if (ui.tab === 'landing') insp.innerHTML = landingInspector();
   else insp.innerHTML = settingsInspector();
   insp.scrollTop = st;
+  const lsl = $('#lsList'); if (lsl) sortable(lsl, '.ls', ids => { doc.landing.sections = ids.map(id => doc.landing.sections.find(x => x.id === id)); changed('ls-sort', { inspector: true }); });
   const ci = $('#ciList'); if (ci) sortable(ci, '.ci', ids => { const b = byId(ui.sel.id); b.content = ids.map(id => b.content.find(i => i.id === id)); changed('ci-sort', { inspector: true }); });
   const ol = $('#orderList'); if (ol) sortable(ol, '.order-item', ids => { const cur = activeId(); doc.order = ids; ui.cur = Math.max(0, stageOf(cur)); changed('order', { inspector: true }); });
 }
@@ -1925,6 +2364,9 @@ function itemEditor(it, i, n) {
     case 'callout': body = `<div class="field"><div class="seg sm">${['info', 'risk', 'note'].map(v => `<button class="${it.variant === v ? 'on' : ''}" data-act="ci-variant" data-v="${v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div></div>
         ${f('title', 'Title', 'Optional')}<label class="field"><span>Text</span><textarea class="inp" rows="3" data-ci="text">${esc(it.text)}</textarea></label>`; break;
     case 'divider': body = `<p class="hint" style="margin:0 0 10px">A thin red-to-grey rule between sections.</p>`; break;
+    case 'hbullets': body = `<label class="field"><span>Items (one per line)</span><textarea class="inp" rows="4" data-ci="items">${esc(it.items)}</textarea></label>
+        <p class="hint">Shown side by side in one row, separated by red dots.</p>
+        <div class="sw-row" data-act="ci-scroll" style="margin-bottom:6px"><span class="grow">Scroll as a ticker</span>${sw(!!it.scroll, 'ci-scroll')}</div>`; break;
     case 'tags': body = `<div class="tag-ed">${(it.tags || []).map((t, ti) => `<div class="tag-row" data-ti="${ti}">
         <input class="inp" data-tag="text" value="${esc(t.text)}" placeholder="Tag text" maxlength="40">
         <div class="tag-sw">${TAG_COLORS.map(c => `<button class="sw sm${safeColor(t.color).toUpperCase() === c ? ' on' : ''}" style="background:${c}" data-act="tag-color" data-v="${c}" title="${c}"></button>`).join('')}</div>
@@ -1997,6 +2439,7 @@ function settingsInspector() {
     <span><kbd>Home</kbd> <kbd>End</kbd></span><span>First / last step</span>
     <span><kbd>1</kbd>–<kbd>9</kbd></span><span>Pick a branch path</span>
     <span><kbd>O</kbd> <kbd>F</kbd></span><span>Overview · Fullscreen</span>
+    <span><kbd>H</kbd> <kbd>Enter</kbd></span><span>Landing page · Start journey</span>
     <span><kbd>Esc</kbd></span><span>Close panel / cancel</span>
     <span><kbd>N</kbd> <kbd>C</kbd></span><span>New block · Connect mode</span>
     <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></span><span>Undo / Redo</span>
@@ -2037,6 +2480,14 @@ function sortable(list, itemSel, onDone) {
 /* ---- inspector events (delegated) ---- */
 insp.addEventListener('input', e => {
   const t = e.target;
+  if (t.dataset.lf) {
+    const sct = landingSec(t); if (!sct) return;
+    sct[t.dataset.lf] = t.value; renderAll(); History.commit('lf.' + sct.id + t.dataset.lf); return;
+  }
+  if (t.dataset.chf) {
+    const sct = landingSec(t), ch = sct && sct.charts[+t.closest('.ch-ed').dataset.cidx]; if (!ch) return;
+    ch[t.dataset.chf] = t.value; renderAll(); History.commit('chf.' + ch.id + t.dataset.chf); return;
+  }
   if (t.dataset.b) {
     const b = byId(ui.sel?.id); if (!b) return;
     const k = t.dataset.b;
@@ -2074,6 +2525,22 @@ insp.addEventListener('click', async e => {
   const ordEl = el.closest('.order-item'), oid = ordEl?.dataset.id;
   switch (act) {
     case 'add-block': return addBlock();
+    case 'land-toggle': doc.landing.enabled = !doc.landing.enabled; return changed('land', { inspector: true });
+    case 'ls-add': { const ns = newSection(v); doc.landing.sections.push(ns); changed('ls-add', { inspector: true }); return previewSection(ns.id); }
+    case 'ls-go': return previewSection(landingSec(el).id);
+    case 'ls-up': case 'ls-down': { const arr = doc.landing.sections, i = arr.indexOf(landingSec(el)), j = act === 'ls-up' ? i - 1 : i + 1;
+      if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; changed('ls-move', { inspector: true }); return previewSection(arr[j].id); }
+    case 'ls-del': { const sct = landingSec(el); doc.landing.sections = doc.landing.sections.filter(x => x !== sct); changed('ls-del', { inspector: true }); return toast('Section removed (Ctrl+Z to undo)'); }
+    case 'ls-toggle': { const sct = landingSec(el); sct[el.dataset.k] = !sct[el.dataset.k]; return changed('ls-toggle', { inspector: true }); }
+    case 'ch-add': { const sct = landingSec(el); sct.charts.push(newChart()); return changed('ch-add', { inspector: true }); }
+    case 'ch-del': { const sct = landingSec(el); sct.charts.splice(+el.closest('.ch-ed').dataset.cidx, 1); return changed('ch-del', { inspector: true }); }
+    case 'ls-img-up': { const sct = landingSec(el); const f = await pickFile('image/*'); if (!f) return;
+      try { sct.src = await storeImage(f); changed('ls-img', { inspector: true }); toast('Image added'); } catch (err) { toast(err.message, true); } return; }
+    case 'ls-img-rm': landingSec(el).src = ''; return changed('ls-img', { inspector: true });
+    case 'ls-reset': {
+      const ok = await confirmDialog({ title: 'Restore the default landing page?', message: 'Your landing sections are replaced with the default hero, stats, charts, outcomes and call to action. Ctrl+Z undoes it.', ok: 'Restore', danger: true });
+      if (!ok) return; doc.landing = defaultLanding(); return changed('ls-reset', { inspector: true }); }
+    case 'ci-scroll': it.scroll = !it.scroll; return changed('ci-scroll', { inspector: true });
     case 'dup': return duplicateBlock();
     case 'del': return deleteSelection();
     case 'num-auto': b.num = null; return changed('num', { inspector: true });
@@ -2162,10 +2629,22 @@ document.addEventListener('keydown', e => {
   if (ui.mode === 'present') {
     $('#keyHint').classList.add('gone');
     if (mod) return;
+    if (onLanding()) {
+      switch (k) {
+        case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Spacebar': e.preventDefault(); return landingStep(1);
+        case 'ArrowLeft': case 'ArrowUp': case 'PageUp': e.preventDefault(); return landingStep(-1);
+        case 'Enter': e.preventDefault(); return startJourney();
+        case 'Home': e.preventDefault(); return scrollToSection(0);
+        case 'End': e.preventDefault(); return scrollToSection(landingSections().length - 1);
+        case 'f': case 'F': e.preventDefault(); return toggleFullscreen();
+      }
+      return;
+    }
     switch (k) {
+      case 'h': case 'H': e.preventDefault(); return showLanding();
       case 'ArrowRight': case 'PageDown': case ' ': case 'Spacebar': case 'ArrowDown': e.preventDefault(); return next();
       case 'ArrowLeft': case 'PageUp': case 'Backspace': case 'ArrowUp': e.preventDefault(); return prev();
-      case 'Home': e.preventDefault(); return goTo(0);
+      case 'Home': e.preventDefault(); return ui.cur === 0 ? showLanding() : goTo(0);
       case 'End': e.preventDefault(); return goTo(stageCount() - 1);
       case 'f': case 'F': e.preventDefault(); return toggleFullscreen();
       case 'o': case 'O': e.preventDefault(); return toggleOverview();
@@ -2210,10 +2689,12 @@ window.addEventListener('resize', debounce(() => { syncPanelWidth(); if (ui.mode
   const saved = loadUi();
   ui.cur = clamp(+saved.cur || 0, 0, Math.max(0, stageCount() - 1));
   ui.preview = saved.preview !== false;
+  ui.view = doc.landing.enabled ? 'landing' : 'journey';
   History.init();
   renderAll(); applyCam();
   const startMode = saved.mode === 'edit' ? 'edit' : 'present';
   if (startMode === 'edit') { ui.mode = 'present'; fitAll(true); setMode('edit'); }
+  else if (onLanding()) { focusActive(true); renderPresentUi(); }
   else {
     const ps = panelBlocks();
     if (ps.length) { openPanel(ps, true); ui.panelOpen = true; }

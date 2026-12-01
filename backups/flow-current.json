@@ -2,7 +2,7 @@
   "version": 1,
   "settings": {
     "title": "Network Upgrade – NI",
-    "logo": "",
+    "logo": "/_blob/d35c0ca1dd24493056d873b3c36b584a",
     "speed": "normal",
     "follow": true,
     "showNumbers": true,
@@ -23,6 +23,22 @@
       "panel": true,
       "parallel": false,
       "content": [
+        {
+          "id": "ism1y1mve0",
+          "type": "tags",
+          "tags": [
+            {
+              "id": "tcrjis8ve0",
+              "text": "Manual",
+              "color": "#E40000"
+            },
+            {
+              "id": "tmfkndkaad",
+              "text": "Cygnet",
+              "color": "#A855F7"
+            }
+          ]
+        },
         {
           "id": "igkp0wh15yv",
           "type": "heading",
@@ -75,7 +91,7 @@
         {
           "id": "icts7idb7",
           "type": "paragraph",
-          "text": "Deployment team evaluates site readiness, infrastructure availability, material readiness, and vendor dependencies before raising the CRQ."
+          "text": "Deployment validates site readiness, material availability, connectivity and vendor dependencies."
         },
         {
           "id": "ij0fuiy14r",
@@ -105,7 +121,7 @@
       "subtitle": "Cygnet",
       "icon": "cloud",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -118,7 +134,7 @@
         {
           "id": "iiklsoc15yv",
           "type": "paragraph",
-          "text": "Digital Roaster Deployment team raises the CRQ by selecting the execution date and an available engineer slot based on system-driven auto-rostered engineer availability."
+          "text": "Auto-rostered engineer slots are fetched and displayed for execution date selection."
         },
         {
           "id": "i0mlzrm15yv",
@@ -154,7 +170,7 @@
       "subtitle": "CMS",
       "icon": "calendar",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -167,7 +183,7 @@
         {
           "id": "if8863g7vd",
           "type": "paragraph",
-          "text": "CRQ attributes are automatically populated based on the Plan Type, Domain, Layer, and approved combinations, with successful CRQ creation subject to scheduling validation."
+          "text": "CRQ attributes are auto-populated based on plan, domain, layer and approved combinations, with scheduling validations."
         },
         {
           "id": "iqjsfoy1ul6",
@@ -197,7 +213,7 @@
       "subtitle": "CMS",
       "icon": "shield",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -210,7 +226,7 @@
         {
           "id": "ia6t2y315yv",
           "type": "paragraph",
-          "text": "System automatically fetches and validates predefined plan and inventory checkpoints to ensure all mandatory requirements are met before proceeding."
+          "text": "System automatically fetches and validates mandatory plan and inventory checkpoints."
         },
         {
           "id": "ipv8sns1yrs",
@@ -233,14 +249,14 @@
     },
     {
       "id": "s6",
-      "x": 1600,
-      "y": 380,
+      "x": 1601,
+      "y": 460,
       "num": null,
       "heading": "Auto Impact Analysis",
       "subtitle": "CMS",
       "icon": "server",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -251,15 +267,15 @@
           "text": "Automated Impact Analysis & Approval Initiation"
         },
         {
+          "id": "ihk0wewhg8",
+          "type": "paragraph",
+          "text": "Automated impact analysis identifies affected services and triggers approval workflows."
+        },
+        {
           "id": "ikh4pl4h33",
           "type": "image",
           "src": "/_blob/4faec23a5fcbe40268211d73456b2a1c",
           "caption": ""
-        },
-        {
-          "id": "ihk0wewhg8",
-          "type": "paragraph",
-          "text": "System automatically performs impact analysis to identify affected services and triggers the applicable approval workflows once service identification is complete."
         }
       ]
     },
@@ -272,7 +288,7 @@
       "subtitle": "MOP AI + InfraSol ",
       "icon": "router",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -285,7 +301,7 @@
         {
           "id": "ir2sc6t15yv",
           "type": "paragraph",
-          "text": "MOP is automatically generated through InfraSol using MOP AI, which fetches relevant plan data to create the Method of Procedure with minimal manual intervention."
+          "text": "MOP is automatically generated through InfraSol using MOP AI, which fetches relevant plan data to create MOP."
         },
         {
           "id": "ilfo0h6142x",
@@ -297,14 +313,14 @@
     },
     {
       "id": "s9",
-      "x": -400,
-      "y": 380,
+      "x": 398,
+      "y": 460,
       "num": null,
       "heading": "Ready for Network Execution",
-      "subtitle": "",
+      "subtitle": "CMS",
       "icon": "document",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#3B82F6",
       "panel": true,
       "parallel": false,
       "content": [
@@ -312,12 +328,12 @@
           "id": "i0urfawttd",
           "type": "heading",
           "level": 2,
-          "text": "New"
+          "text": "CRQ Ready for Execution"
         },
         {
           "id": "ipq71o31ezl",
           "type": "paragraph",
-          "text": "Write a short paragraph. Use **bold**, *italic* and lines starting with \"- \" for bullets."
+          "text": "All planning, deployment, validation and approval checkpoints are completed, and the CRQ is cleared for scheduled network execution."
         },
         {
           "id": "it04ikr2554",
@@ -329,14 +345,14 @@
     },
     {
       "id": "bk8ta6cnev",
-      "x": 400,
-      "y": 380,
+      "x": 1201,
+      "y": 560,
       "num": null,
       "heading": "Impacted Party Approval",
       "subtitle": "CMS",
       "icon": "router",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -349,7 +365,7 @@
         {
           "id": "iveycn2nev",
           "type": "paragraph",
-          "text": "Upon completion of impact analysis, approval requests are automatically triggered with calculated impact details, enabling impacted stakeholders to review the assessment and take appropriate action."
+          "text": "Impact details are automatically shared with stakeholders to review and take approval actions."
         },
         {
           "id": "i3u41331zw0",
@@ -361,14 +377,14 @@
     },
     {
       "id": "b60u5am1ek",
-      "x": -400,
-      "y": 760,
+      "x": 1,
+      "y": 460,
       "num": null,
       "heading": "Network Execution",
       "subtitle": "Infrasol",
       "icon": "document",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -381,20 +397,26 @@
         {
           "id": "ix7rsi3luf",
           "type": "paragraph",
-          "text": "Network execution is carried out automatically through InfraSol, with MOP execution and pre- and post-implementation checks performed to ensure successful deployment and service validation."
+          "text": "InfraSol automates MOP execution along with pre-and post-implementation checks."
+        },
+        {
+          "id": "ir8r5u11l62",
+          "type": "image",
+          "src": "/_blob/6e34cc4fcfcc8ee9abf9bbac9a031254",
+          "caption": ""
         }
       ]
     },
     {
       "id": "b1f4zus234j",
-      "x": 0,
-      "y": 760,
+      "x": 1,
+      "y": 900,
       "num": null,
       "heading": "CRQ & Task Closure",
-      "subtitle": "CMS",
+      "subtitle": "CMS + Cygnet",
       "icon": "document",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -407,20 +429,20 @@
         {
           "id": "i7onr6ev4o",
           "type": "paragraph",
-          "text": "Upon successful CRQ completion, associated tasks are automatically closed, ensuring seamless closure of the respective implementation tasks in Cygnet."
+          "text": "CRQ completion triggers automatic closure of corresponding implementation tasks in Cygnet."
         }
       ]
     },
     {
       "id": "by8vve8y91",
-      "x": 0,
-      "y": 380,
+      "x": 800,
+      "y": 560,
       "num": null,
       "heading": "Digital CAB",
       "subtitle": "CMS",
       "icon": "document",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -433,7 +455,7 @@
         {
           "id": "iempwu21mpk",
           "type": "paragraph",
-          "text": "Digital CAB enables relevent stakeholders to review CRQ details, participate in discussions, track the end-to-end CRQ journey, and take decision through a unified digital platform."
+          "text": "Digital CAB enables stakeholder discussions, impact review, approval actions and end-to-end CRQ tracking."
         },
         {
           "id": "i3qaag81rqa",
@@ -452,7 +474,7 @@
       "subtitle": "MOP AI + InfraSol",
       "icon": "router",
       "thumb": "",
-      "accent": "#E40000",
+      "accent": "#22C55E",
       "panel": true,
       "parallel": false,
       "content": [
@@ -465,34 +487,20 @@
         {
           "id": "iwndklq1yhe",
           "type": "paragraph",
-          "text": "InfraSol automatically validates the generated MOP against predefined parameters and verifies Zero-Touch readiness to ensure execution compliance with minimal manual intervention."
+          "text": "InfraSol automatically validates MOP parameters and verifies Zero-Touch compliance."
         },
         {
           "id": "i1ycvhy6yg",
           "type": "image",
-          "src": "",
+          "src": "/_blob/644d6ccfe2324547281d36fbe380f5ce",
           "caption": ""
         }
       ]
     },
     {
-      "id": "b7u5flz1wy1",
-      "x": 1420,
-      "y": 120,
-      "num": null,
-      "heading": "New step",
-      "subtitle": "Describe this step in one line",
-      "icon": "document",
-      "thumb": "",
-      "accent": "#E40000",
-      "panel": false,
-      "content": [],
-      "parallel": false
-    },
-    {
       "id": "bbnau5mq84",
-      "x": 400,
-      "y": 760,
+      "x": 398,
+      "y": 900,
       "num": null,
       "heading": "Physical AT",
       "subtitle": "Cygnet",
@@ -511,7 +519,7 @@
         {
           "id": "iii5dxt23w5",
           "type": "paragraph",
-          "text": "Validate physical infrastructure and deployment readiness by inspecting box installation, fiber connectivity, hardware availability, power tapping, redundancy, and integration parameters."
+          "text": "Validate physical installation, hardware, fiber routing, power tapping and redundancy readiness."
         },
         {
           "id": "ileounx1v1m",
@@ -524,7 +532,7 @@
     {
       "id": "b8k7qskzmn",
       "x": 800,
-      "y": 760,
+      "y": 900,
       "num": null,
       "heading": "RFS – Documentation & Closure Validation",
       "subtitle": "Cygnet",
@@ -543,7 +551,7 @@
         {
           "id": "ib7dxakha9",
           "type": "paragraph",
-          "text": "Validate RFS documentation and ensure completeness of required inputs, with exceptions routed to the respective teams for resolution before end-to-end closure."
+          "text": "Validate RFS documentation, route exceptions to responsible teams and ensure E2E closure."
         },
         {
           "id": "i4lsvatkhg",
@@ -556,7 +564,7 @@
     {
       "id": "bkkbwjiz16",
       "x": 1200,
-      "y": 760,
+      "y": 900,
       "num": null,
       "heading": "SQ – Automated Process Checkpoint Validation",
       "subtitle": "Cygnet",
@@ -575,7 +583,7 @@
         {
           "id": "iz7ev4fz16",
           "type": "paragraph",
-          "text": "Automate validation of 80+ process checkpoints for ECI to ensure adherence to defined process requirements and improve validation efficiency."
+          "text": "Automated validation of 80+ ECI process checkpoints ensures process compliance."
         }
       ]
     }
@@ -635,7 +643,7 @@
       "to": "b60u5am1ek",
       "label": "",
       "fromSide": "auto",
-      "toSide": "auto"
+      "toSide": "right"
     },
     {
       "id": "etjomwg1jd5",
@@ -662,19 +670,11 @@
       "toSide": "auto"
     },
     {
-      "id": "e1yhdcnev",
-      "from": "bqsf6h21yhd",
-      "to": "bk8ta6cnev",
-      "label": "",
-      "fromSide": "auto",
-      "toSide": "auto"
-    },
-    {
       "id": "em1ek234j",
       "from": "b60u5am1ek",
       "to": "b1f4zus234j",
       "label": "",
-      "fromSide": "auto",
+      "fromSide": "left",
       "toSide": "auto"
     },
     {
@@ -700,6 +700,22 @@
       "label": "",
       "fromSide": "auto",
       "toSide": "auto"
+    },
+    {
+      "id": "ee82cz21j7j",
+      "from": "s6",
+      "to": "bk8ta6cnev",
+      "label": "",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "ebtbjas1sif",
+      "from": "bqsf6h21yhd",
+      "to": "s9",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "right"
     }
   ],
   "order": [
@@ -718,7 +734,6 @@
     "b1f4zus234j",
     "bbnau5mq84",
     "b8k7qskzmn",
-    "bkkbwjiz16",
-    "b7u5flz1wy1"
+    "bkkbwjiz16"
   ]
 }
