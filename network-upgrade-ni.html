@@ -43,6 +43,8 @@ svg{display:block}
 ::selection{background:rgba(228,0,0,.45)}
 .edit-only{} .present-only{}
 body.mode-present .edit-only{display:none!important}
+body.booting .world,body.booting .panel,body.booting .dock{opacity:0}
+.world{transition:opacity .35s ease}
 body.mode-edit .present-only{display:none!important}
 
 /* ═══════════════════════════ CSS 2 · SHELL / HEADER ═══════════════════════════ */
@@ -861,7 +863,7 @@ const Sync = {
   myRevs: new Set(), timer: 0, writing: false, dirty: false,
   async init() {
     const c = window.claude;
-    if (!c || typeof c.use !== 'function') return;
+    if (!c || typeof c.use !== 'function') { await loadSnapshot(); return; }
     const get = n => c.use(n).catch(() => null);
     const [db, user, assets, downloads] = await Promise.all([get('db'), get('user'), get('assets'), get('downloads')]);
     this.assets = assets; this.downloads = downloads; this.user = user;
@@ -924,6 +926,28 @@ const Sync = {
     if (this.dirty) { this.dirty = false; this.flush(); }
   }
 };
+/**
+ * Static hosting (Cloudflare Pages, Vercel, any web server): the deployment ships a
+ * `flow.json` snapshot of the shared flow. A newly deployed snapshot always wins; once
+ * loaded, edits made in Configure are kept in this browser until the next deployment.
+ */
+const SNAP_KEY = 'airtel-network-upgrade-ni:snapshot:v1';
+async function loadSnapshot() {
+  if (!/^https?:$/.test(location.protocol)) return;          // opened as a local file: nothing to fetch
+  try {
+    const r = await fetch('flow.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const snap = await r.json();
+    const id = String(snap.snapshotId || '');
+    let based = ''; try { based = localStorage.getItem(SNAP_KEY) || ''; } catch (e) { /* ignore */ }
+    if (id && based === id && localStorage.getItem(STORE_KEY)) { setSaveState('ok', 'Edits saved in this browser'); return; }
+    const next = normalize(snap.flow);
+    try { localStorage.setItem(SNAP_KEY, id); } catch (e) { /* ignore */ }
+    applyRemoteDoc(next, true);
+    setSaveState('ok', 'Published version · edits save in this browser');
+  } catch (e) { console.warn('No flow snapshot', e); }
+  finally { document.body.classList.remove('booting'); }
+}
 /** Replace the working flow with the shared copy (first load, or another editor's change). */
 function applyRemoteDoc(next, first) {
   doc = next;
@@ -2178,6 +2202,10 @@ window.addEventListener('resize', debounce(() => { syncPanelWidth(); if (ui.mode
    ═══════════════════════════════════════════════════════════════════════ */
 (function boot() {
   hydrateIcons();
+  if (/^https?:$/.test(location.protocol) && !(window.claude && typeof window.claude.use === 'function')) {
+    document.body.classList.add('booting');
+    setTimeout(() => document.body.classList.remove('booting'), 2500);   // never stay hidden
+  }
   doc = loadDoc();
   const saved = loadUi();
   ui.cur = clamp(+saved.cur || 0, 0, Math.max(0, stageCount() - 1));
