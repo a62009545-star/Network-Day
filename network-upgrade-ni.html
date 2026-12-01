@@ -114,6 +114,14 @@ body.mode-present .stage.idle{cursor:none}
 body.hide-numbers .b-num{display:none}
 .b-badges{margin-left:auto;display:flex;align-items:center;gap:6px}
 .b-panel{color:var(--text-4);display:flex}
+/* highlighted names (Cygnet, CMS, …) */
+.kw{--kc:#22D3EE;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px 0 8px;border-radius:7px;white-space:nowrap;
+  font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;
+  color:color-mix(in srgb,var(--kc) 30%,#fff);background:color-mix(in srgb,var(--kc) 20%,#101010);
+  border:1px solid color-mix(in srgb,var(--kc) 65%,transparent);box-shadow:0 0 16px -4px color-mix(in srgb,var(--kc) 70%,transparent)}
+.kw::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--kc);box-shadow:0 0 8px var(--kc)}
+.b-badges .kw{margin-right:2px}
+.panel-eyebrow .kw{margin-left:12px;vertical-align:1px;font-size:10.5px;height:20px}
 .b-check{width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;
   color:var(--red-glow);background:var(--red-soft);border:1.5px solid var(--red)}
 .b-h{margin-top:11px;font-size:15px;line-height:19px;font-weight:650;letter-spacing:-.01em;color:var(--text);
@@ -857,7 +865,22 @@ const BW = 272, BH = 128, GRID = 20, RED = '#E40000';
 const SPEEDS = { slow: 1.6, normal: 1, fast: .6 };
 const ACCENTS = ['#E40000', '#FF3B3B', '#FFFFFF', '#F5A524', '#22C55E', '#3B82F6', '#A855F7'];
 /** Colours offered for panel tags (Airtel red first). */
-const TAG_COLORS = ['#E40000', '#F5A524', '#22C55E', '#3B82F6', '#A855F7', '#14B8A6', '#EC4899', '#9CA3AF'];
+const TAG_COLORS = ['#E40000', '#F5A524', '#22C55E', '#22D3EE', '#3B82F6', '#A855F7', '#14B8A6', '#EC4899', '#9CA3AF'];
+/** Highlighted names: systems / teams that appear as bold colour badges on the block cards. */
+const DEFAULT_KEYWORDS = () => [{ id: uid('k'), text: 'Cygnet', color: '#22D3EE' }, { id: uid('k'), text: 'CMS', color: '#F5A524' }];
+const escRe = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Find highlighted names in a block's subtitle: returns the badges and the subtitle without them. */
+function kwSplit(b) {
+  const kws = (doc.settings.keywords || []).filter(k => String(k.text || '').trim());
+  let sub = String(b.subtitle || ''); const found = [];
+  kws.forEach(k => {
+    const re = new RegExp('(^|[^A-Za-z0-9])(' + escRe(k.text.trim()) + ')(?=$|[^A-Za-z0-9])', 'i');
+    if (re.test(sub)) { found.push(k); sub = sub.replace(re, '$1'); }
+  });
+  if (found.length) sub = sub.replace(/\s*([+&,/|·•])\s*([+&,/|·•]\s*)+/g, ' $1 ').replace(/^[\s+&,/|·•-]+|[\s+&,/|·•-]+$/g, '').trim();
+  return { found, sub };
+}
+const kwBadges = list => list.map(k => `<span class="kw" style="--kc:${safeColor(k.color)}">${esc(k.text.trim())}</span>`).join('');
 const safeColor = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#9CA3AF';
 const ITEM_TYPES = {
   heading:   { label: 'Heading',  icon: 'heading' },
@@ -965,7 +988,7 @@ function makeSample() {
   ];
   return {
     version: 1,
-    settings: { title: 'Network Upgrade – NI', logo: '', speed: 'normal', follow: true, showNumbers: true, showProgress: true, snap: true },
+    settings: { title: 'Network Upgrade – NI', logo: '', speed: 'normal', follow: true, showNumbers: true, showProgress: true, snap: true, keywords: DEFAULT_KEYWORDS() },
     blocks, edges, order: blocks.map(b => b.id),
     landing: defaultLanding(),
     ending: defaultEnding()
@@ -1374,25 +1397,27 @@ const blockEls = new Map();
 
 function blockInner(b) {
   const glyph = b.thumb ? `<img src="${esc(b.thumb)}" alt="">` : (b.icon ? icon(b.icon, 17) : '');
+  const kw = kwSplit(b);
   return `<span class="anc t"></span><span class="anc r"></span><span class="anc b"></span><span class="anc l"></span>
     <div class="b-top">
       <div class="glyph">${glyph}</div>
       <div class="b-num">STEP ${esc(stepLabel(b))}</div>
       <div class="b-badges">
+        ${kwBadges(kw.found)}
         ${isParallel(b.id) ? `<span class="par-tag ico" title="Runs in parallel with the other steps of this stage">${icon('parallel', 12, 2.2)}</span>` : ''}
         ${hasPanel(b) ? `<span class="b-panel" title="Has a detail panel">${icon('panel', 14)}</span>` : ''}
         <span class="b-check">${icon('checkBold', 13, 2.6)}</span>
       </div>
     </div>
     <div class="b-h">${esc(b.heading)}</div>
-    <div class="b-s">${esc(b.subtitle)}</div>`;
+    <div class="b-s">${esc(kw.sub)}</div>`;
 }
 function renderBlocks() {
   const host = $('#blocks'), seen = new Set();
   doc.blocks.forEach(b => {
     let el = blockEls.get(b.id);
     if (!el) { el = document.createElement('div'); el.className = 'block'; el.dataset.id = b.id; host.appendChild(el); blockEls.set(b.id, el); }
-    const sig = [b.heading, b.subtitle, b.icon, b.thumb.length, b.thumb.slice(-32), hasPanel(b), stepLabel(b), isParallel(b.id)].join('|');
+    const sig = [b.heading, b.subtitle, JSON.stringify(doc.settings.keywords || []), b.icon, b.thumb.length, b.thumb.slice(-32), hasPanel(b), stepLabel(b), isParallel(b.id)].join('|');
     if (el._sig !== sig) { el.innerHTML = blockInner(b); el._sig = sig; }
     el.style.left = b.x + 'px'; el.style.top = b.y + 'px';
     el.style.setProperty('--accent', b.accent || RED);
@@ -1542,7 +1567,7 @@ function openPanel(list, animate = true) {
   ui.panelTab = clamp(ui.panelTab, 0, list.length - 1);
   const b = list[ui.panelTab];
   syncPanelWidth();
-  $('#panelEyebrow').innerHTML = `Step ${esc(stepLabel(b))}<span>${esc(b.heading)}</span>`;
+  $('#panelEyebrow').innerHTML = `Step ${esc(stepLabel(b))}<span>${esc(b.heading)}</span>${kwBadges(kwSplit(b).found)}`;
   $('#panelTabs').innerHTML = list.length > 1 ? list.map((x, i) =>
     `<button class="panel-tab${i === ui.panelTab ? ' on' : ''}" data-ptab="${i}"><span class="pt-n">${esc(stepLabel(x))}</span>${esc(x.heading)}</button>`).join('') : '';
   $('#panelBody').innerHTML = panelHtml(b, animate);
@@ -2664,6 +2689,14 @@ function settingsInspector() {
     ${row('showProgress', 'Show progress bar')}
     ${row('snap', 'Snap to grid', 'Hold Alt while dragging to place freely')}
   </div>
+  <div class="sec"><div class="sec-h"><h4>Highlighted names</h4></div>
+    <p class="hint">Names found in a block's subtitle (systems, teams) appear as bold colour badges on the card and in its detail panel.</p>
+    <div class="tag-ed">${(s.keywords || []).map((k, ki) => `<div class="tag-row" data-ki="${ki}">
+      <input class="inp" data-kw="text" value="${esc(k.text)}" placeholder="Name, e.g. InfraSol" maxlength="30">
+      <div class="tag-sw">${TAG_COLORS.map(c => `<button class="sw sm${safeColor(k.color).toUpperCase() === c ? ' on' : ''}" style="background:${c}" data-act="kw-color" data-v="${c}" title="${c}"></button>`).join('')}</div>
+      <button class="btn ghost icon xs danger" data-act="kw-del" title="Remove">${icon('x', 13)}</button></div>`).join('')}</div>
+    <button class="btn xs" data-act="kw-add">${icon('plus', 13)}Add name</button>
+  </div>
   <div class="sec"><div class="sec-h"><h4>Data</h4></div>
     <div class="row" style="margin-bottom:8px"><button class="btn grow" data-act="export">${icon('download', 14)}Export JSON</button><button class="btn grow" data-act="import">${icon('upload', 14)}Import JSON</button></div>
     <button class="btn wide danger" data-act="reset">${icon('reset', 14)}Reset to sample</button>
@@ -2739,6 +2772,9 @@ insp.addEventListener('input', e => {
     if (k === 'num' || k === 'heading') { const chip = $('.sec-h .chip', insp); if (chip) chip.textContent = 'Step ' + stepLabel(b); }
     if (k === 'accent') $$('.sw', insp).forEach(s => s.classList.toggle('on', s.dataset.v === t.value.toUpperCase()));
     History.commit('b.' + k + b.id);
+  } else if (t.dataset.kw) {
+    const kk = (doc.settings.keywords || [])[+t.closest('.tag-row').dataset.ki]; if (!kk) return;
+    kk.text = t.value; renderAll(); History.commit('kw.' + kk.id);
   } else if (t.dataset.tag) {
     const b = byId(ui.sel?.id), it = b && b.content.find(i => i.id === t.closest('.ci').dataset.id); if (!it) return;
     const tg = it.tags[+t.closest('.tag-row').dataset.ti]; if (!tg) return;
@@ -2806,6 +2842,11 @@ insp.addEventListener('click', async e => {
     case 'ci-level': it.level = +v; return changed('ci', { inspector: true });
     case 'ci-variant': it.variant = v; return changed('ci', { inspector: true });
     case 'ci-color': it.color = v; return changed('ci-color', { inspector: true });
+    case 'kw-add': { const kl = doc.settings.keywords = doc.settings.keywords || []; const used = kl.map(k => k.color);
+      kl.push({ id: uid('k'), text: '', color: TAG_COLORS.find(c => !used.includes(c)) || TAG_COLORS[0] }); changed('kw-add', { inspector: true });
+      return requestAnimationFrame(() => { const r = $$('[data-kw="text"]').pop(); if (r) r.focus(); }); }
+    case 'kw-del': doc.settings.keywords.splice(+el.closest('.tag-row').dataset.ki, 1); return changed('kw-del', { inspector: true });
+    case 'kw-color': doc.settings.keywords[+el.closest('.tag-row').dataset.ki].color = v; return changed('kw-color', { inspector: true });
     case 'tag-add': { it.tags = it.tags || []; const used = it.tags.map(t => t.color);
       it.tags.push({ id: uid('t'), text: 'New tag', color: TAG_COLORS.find(c => !used.includes(c)) || TAG_COLORS[0] });
       changed('tag-add', { inspector: true });
