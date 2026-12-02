@@ -261,7 +261,11 @@ body.mode-present .edge-label.is-dim{opacity:.5}
 .p-tag i{width:7px;height:7px;border-radius:50%;background:var(--tc);box-shadow:0 0 8px color-mix(in srgb,var(--tc) 70%,transparent)}
 .tag-ed{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
 .tag-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tag-row .inp{flex:1;min-width:110px;height:30px}
+.tag-row .inp{flex:1;min-width:110px;height:30px;order:1}
+.tag-row > .btn{order:2}
+.tag-row > .kw-link{order:2}
+.tag-row > .tag-sw{order:3;width:100%;padding-left:2px}
+.tag-row > .kw + .tag-sw{order:2;width:auto}
 .tag-sw{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .sw-pick{position:relative;width:16px;height:16px;border-radius:5px;cursor:pointer;flex:none;
   background:conic-gradient(#E40000,#F5A524,#22C55E,#22D3EE,#3B82F6,#A855F7,#EC4899,#E40000);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);border:1.5px solid transparent}
@@ -574,6 +578,8 @@ body.mode-present.showcase .showcase-bar{display:flex;animation:choicesIn calc(.
 .lp-btn.sm{height:46px;padding:0 20px 0 24px;font-size:15.5px}
 body.showcase .dock,body.showcase .choices,body.showcase .key-hint{display:none!important}
 .sc-head{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:31;display:none;flex-direction:column;align-items:center;text-align:center;pointer-events:none;max-width:calc(100% - 80px)}
+body.mode-edit.ov-preview .sc-head{display:flex;top:74px}
+body.mode-edit.ov-preview .sc-legend:not(.empty){display:flex}
 body.mode-present.showcase .sc-head{display:flex;animation:schIn calc(.8s*var(--spd)) var(--ease) both}
 @keyframes schIn{from{opacity:0;transform:translate(-50%,-12px)}}
 .sch-eyebrow{font-size:12px;font-weight:650;letter-spacing:.38em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px}
@@ -711,8 +717,8 @@ body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{d
       <span><kbd>→</kbd><kbd>Space</kbd> next</span><span><kbd>←</kbd> back</span><span><kbd>O</kbd> overview</span><span><kbd>F</kbd> fullscreen</span><span><kbd>E</kbd> configure</span>
     </div>
     <div class="choices glass present-only no-canvas" id="choices" style="display:none"></div>
-    <div class="sc-head present-only no-canvas" id="scHead" aria-live="polite"></div>
-    <div class="sc-legend glass present-only no-canvas" id="scLegend" aria-label="Legend"></div>
+    <div class="sc-head no-canvas" id="scHead" aria-live="polite"></div>
+    <div class="sc-legend glass no-canvas" id="scLegend" aria-label="Legend"></div>
     <div class="showcase-bar glass present-only no-canvas" id="showcaseBar">
       <div class="sc-meta"><span class="sc-eyebrow">Flow overview</span><span class="sc-count" id="scCount"></span></div>
       <button class="lp-btn sm" data-act="begin">Present journey<span data-ic="arrowR" data-s="17"></span></button>
@@ -1709,8 +1715,8 @@ function focusTarget(bs, withPanel) {
 }
 function fitTarget() {
   const W = stage.clientWidth, H = stage.clientHeight, r = blocksBounds();
-  const ov = ui.mode === 'present' && ui.showcase;
-  const padX = 90, padTop = ov ? 150 : 90, padBottom = ui.mode === 'present' ? 130 : 70;
+  const ov = (ui.mode === 'present' && ui.showcase) || document.body.classList.contains('ov-preview');
+  const padX = 90, padTop = ov ? (ui.mode === 'edit' ? 190 : 150) : 90, padBottom = ui.mode === 'present' ? 130 : 70;
   const z = clamp(Math.min((W - padX * 2) / r.w, (H - padTop - padBottom) / r.h), .15, 1.15);
   return { tx: W / 2 - (r.x + r.w / 2) * z, ty: padTop + (H - padTop - padBottom) / 2 - (r.y + r.h / 2) * z, z };
 }
@@ -2013,7 +2019,7 @@ const onLanding = () => ui.mode === 'present' && ui.view === 'landing' && doc.la
 const onEnding = () => ui.mode === 'present' && ui.view === 'ending' && doc.ending.enabled;
 const onOverlay = () => onLanding() || onEnding();
 /** Which page the overlay shows: present → by view; Configure → the page picked in the Pages tab. */
-const pageKey = () => ui.mode === 'present' ? (ui.view === 'ending' ? 'ending' : 'landing') : ui.pageEdit;
+const pageKey = () => ui.mode === 'present' ? (ui.view === 'ending' ? 'ending' : 'landing') : (ui.pageEdit === 'overview' ? 'landing' : ui.pageEdit);
 const curPage = () => doc[pageKey()];
 
 /* ---- helpers ---- */
@@ -2175,7 +2181,9 @@ function scrollToSection(i) { const s = landingSections()[i]; if (s) $('#lpScrol
 /** Show / hide the landing overlay to match the current mode, view and inspector tab. */
 function syncLanding() {
   const el = $('#landing');
-  const vis = ui.mode === 'present' ? onOverlay() : ui.tab === 'landing';
+  const ovPrev = ui.mode === 'edit' && ui.tab === 'landing' && ui.pageEdit === 'overview';
+  document.body.classList.toggle('ov-preview', ovPrev);
+  const vis = ui.mode === 'present' ? onOverlay() : (ui.tab === 'landing' && !ovPrev);
   el.classList.toggle('show', vis);
   el.classList.toggle('static', ui.mode === 'edit');
   el.classList.toggle('off', ui.mode === 'edit' && !curPage().enabled);
@@ -2285,7 +2293,14 @@ $('#landing').addEventListener('click', e => {
 $('#lpScroller').addEventListener('scroll', debounce(updateLandingDots, 60));
 
 /* ---- Configure → Landing tab ---- */
+function pagesSwitch() {
+  const b = (k, ic, label) => `<button class="${ui.pageEdit === k ? 'on' : ''}" data-act="page-edit" data-v="${k}">${icon(ic, 13)}${label}</button>`;
+  return `<div class="seg full" style="margin-bottom:12px">${b('landing', 'home', 'Landing')}${b('overview', 'fit', 'Overview')}${b('ending', 'calendar', 'Ending')}</div>`;
+}
 function landingInspector() {
+  if (ui.pageEdit === 'overview') return `<div class="sec">${pagesSwitch()}
+      <p class="hint" style="margin:0">The flow overview appears after “Start Journey”: the whole flow zoomed out, lit in its block colours. The canvas shows a live preview while this is open.</p></div>
+    <div class="sec"><div class="sec-h"><h4>Overview title & legend</h4></div>${overviewFields(doc.settings)}</div>`;
   const L = curPage(), n = L.sections.length, isEnd = ui.pageEdit === 'ending';
   const f = (s, k, label, ph = '') => `<label class="field"><span>${label}</span><input class="inp" data-lf="${k}" value="${esc(s[k])}" placeholder="${esc(ph)}"></label>`;
   const ta = (s, k, label, rows = 3, hint = '') => `<label class="field"><span>${label}</span><textarea class="inp" rows="${rows}" data-lf="${k}">${esc(s[k])}</textarea></label>${hint ? `<p class="hint">${hint}</p>` : ''}`;
@@ -2326,7 +2341,7 @@ function landingInspector() {
     return '';
   };
   return `<div class="sec">
-    <div class="seg full" style="margin-bottom:12px"><button class="${isEnd ? '' : 'on'}" data-act="page-edit" data-v="landing">${icon('home', 13)}Landing</button><button class="${isEnd ? 'on' : ''}" data-act="page-edit" data-v="ending">${icon('calendar', 13)}Ending</button></div>
+    ${pagesSwitch()}
     <div class="sw-row" data-act="land-toggle"><span class="grow">${isEnd ? 'Show ending page<small>Next on the last block opens it; ← at its top goes back</small>' : 'Show landing page<small>Present mode opens here; “Start Journey” moves into the flow</small>'}</span>${sw(L.enabled, 'land-toggle')}</div>
     <p class="hint" style="margin:6px 0 0">The canvas shows a live preview while this tab is open. ${isEnd ? 'Present mode: <kbd>→</kbd> on the last block opens this page, <kbd>↓</kbd> next section, <kbd>H</kbd> landing page.' : 'Present mode keys: <kbd>↓</kbd> next section, <kbd>Enter</kbd> start journey, <kbd>H</kbd> back to this page.'}</p>
   </div>
@@ -2392,7 +2407,8 @@ function select(type, id) {
 function refreshPreview() {
   if (ui.mode !== 'edit') return;
   const b = ui.sel && ui.sel.type === 'block' ? byId(ui.sel.id) : null;
-  if (b && b.panel && ui.preview) openPanel(b, false); else closePanelEl();
+  // the block panel preview belongs to the Block / Flow tabs, not to the Pages previews
+  if (b && b.panel && ui.preview && ui.tab !== 'landing') openPanel(b, false); else closePanelEl();
 }
 function setConnect(on) {
   ui.connect = on; ui.connectFrom = null;
@@ -2625,7 +2641,7 @@ async function uploadLogo() {
 
 /* ---- inspector rendering ---- */
 const insp = $('#inspBody');
-$('#inspTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; ui.tab = b.dataset.tab; renderInspector(); syncLanding(); });
+$('#inspTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; ui.tab = b.dataset.tab; renderInspector(); syncLanding(); refreshPreview(); if (ui.tab === 'landing' && ui.pageEdit === 'overview') fitAll(); });
 insp.addEventListener('focusin', e => { const c = e.target.closest('.ls'); if (c && c.dataset.id !== insp._lsFocus) { insp._lsFocus = c.dataset.id; previewSection(c.dataset.id); } });
 const sw = (on, act, extra = '') => `<button class="switch${on ? ' on' : ''}" role="switch" aria-checked="${!!on}" data-act="${act}" ${extra}></button>`;
 
@@ -2763,6 +2779,19 @@ function flowInspector() {
     ${doc.edges.map(e => `<div class="edge-row" data-act="pick-edge" data-id="${e.id}"><span class="nm">${esc(byId(e.from).heading)} <span style="color:var(--red-glow)">→</span> ${esc(byId(e.to).heading)}</span>${e.label ? `<span class="lb">${esc(e.label)}</span>` : ''}</div>`).join('') || '<p class="hint">No connections yet. Use Connect mode in the toolbar.</p>'}
   </div>`;
 }
+/** Editor for the flow overview (title above the zoomed-out flow + colour legend). Used in Pages → Overview and Settings. */
+function overviewFields(s) {
+  return `<p class="hint">Shown above the whole flow after “Start Journey”. Legend colours match the block accent colours; each shows how many steps use it.</p>
+    <label class="field"><span>Title</span><input class="inp" data-s="overviewTitle" value="${esc(s.overviewTitle || '')}" placeholder="e.g. Node Insertion (NI) – Journey"></label>
+    <label class="field"><span>Small line above the title</span><input class="inp" data-s="overviewEyebrow" value="${esc(s.overviewEyebrow || '')}" placeholder="Optional, e.g. End-to-end process"></label>
+    <span class="flabel">Legend (bottom-right corner)</span>
+    <div class="tag-ed">${(s.legend || []).map((l, li) => `<div class="tag-row" data-li="${li}">
+      <input class="inp" data-lg="text" value="${esc(l.text)}" placeholder="e.g. Automated" maxlength="30">
+      ${colorCtl(l.color, 'lg-color', 'data-lgc', `data-lid="${l.id}"`)}
+      <button class="btn ghost icon xs danger" data-act="lg-del" title="Remove">${icon('x', 13)}</button></div>`).join('')}</div>
+    <button class="btn xs" data-act="lg-add">${icon('plus', 13)}Add legend item</button>
+    <p class="hint" style="margin-top:8px">Tip: set each block's colour in Block → Accent colour (e.g. green for automated, red for manual).</p>`;
+}
 function settingsInspector() {
   const s = doc.settings;
   const row = (k, label, sub) => `<div class="sw-row" data-act="set-toggle" data-k="${k}"><span class="grow">${label}${sub ? `<small>${sub}</small>` : ''}</span>${sw(s[k], 'set-toggle', `data-k="${k}"`)}</div>`;
@@ -2779,17 +2808,8 @@ function settingsInspector() {
     ${row('showProgress', 'Show progress bar')}
     ${row('snap', 'Snap to grid', 'Hold Alt while dragging to place freely')}
   </div>
-  <div class="sec"><div class="sec-h"><h4>Flow overview</h4></div>
-    <p class="hint">Shown above the whole flow after “Start Journey”. Legend colours match the block accent colours; each shows how many steps use it.</p>
-    <label class="field"><span>Small line above the title</span><input class="inp" data-s="overviewEyebrow" value="${esc(s.overviewEyebrow || '')}"></label>
-    <label class="field"><span>Title</span><input class="inp" data-s="overviewTitle" value="${esc(s.overviewTitle || '')}"></label>
-    <span class="flabel">Legend</span>
-    <div class="tag-ed">${(s.legend || []).map((l, li) => `<div class="tag-row" data-li="${li}">
-      <input class="inp" data-lg="text" value="${esc(l.text)}" placeholder="e.g. Automated" maxlength="30">
-      ${colorCtl(l.color, 'lg-color', 'data-lgc', `data-lid="${l.id}"`)}
-      <button class="btn ghost icon xs danger" data-act="lg-del" title="Remove">${icon('x', 13)}</button></div>`).join('')}</div>
-    <button class="btn xs" data-act="lg-add">${icon('plus', 13)}Add legend item</button>
-    <p class="hint" style="margin-top:8px">Tip: set each block's colour in Block → Accent colour (e.g. green for automated, red for manual).</p>
+  <div class="sec"><div class="sec-h"><h4>Flow overview</h4><span class="sp"></span><button class="btn xs" data-act="goto-overview">${icon('eye', 13)}Preview</button></div>
+    ${overviewFields(s)}
   </div>
   <div class="sec"><div class="sec-h"><h4>Highlighted names</h4></div>
     <p class="hint">Names found in a block's subtitle (systems, teams) appear as bold colour badges on the card and in its detail panel.</p>
@@ -2926,7 +2946,8 @@ insp.addEventListener('click', async e => {
   switch (act) {
     case 'add-block': return addBlock();
     case 'land-toggle': curPage().enabled = !curPage().enabled; return changed('land', { inspector: true });
-    case 'page-edit': ui.pageEdit = v === 'ending' ? 'ending' : 'landing'; landingSig = ''; renderInspector(); return syncLanding();
+    case 'page-edit': ui.pageEdit = ['ending', 'overview'].includes(v) ? v : 'landing'; landingSig = ''; renderInspector(); syncLanding(); if (ui.pageEdit === 'overview') fitAll(); return;
+    case 'goto-overview': ui.tab = 'landing'; ui.pageEdit = 'overview'; landingSig = ''; renderInspector(); syncLanding(); return fitAll();
     case 'ph-add': { const sct = landingSec(el); sct.phases.push(newPhase()); return changed('ph-add', { inspector: true }); }
     case 'ph-del': { const sct = landingSec(el); sct.phases.splice(+el.closest('.ch-ed').dataset.pidx, 1); return changed('ph-del', { inspector: true }); }
     case 'ls-add': { const ns = newSection(v); curPage().sections.push(ns); changed('ls-add', { inspector: true }); return previewSection(ns.id); }
