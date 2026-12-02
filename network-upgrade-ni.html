@@ -772,6 +772,7 @@ body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{d
 <!-- Baked-in flow snapshot: filled by scripts/embed_snapshot.py for the published build so that
      viewers who cannot read the shared store (e.g. signed out) still see the real flow. -->
 <script type="application/json" id="flowSnapshot"></script>
+<meta name="build" id="buildStamp" content="">
 <script>
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1113,6 +1114,8 @@ function stepLabel(b) {
    ═══════════════════════════════════════════════════════════════════════ */
 const STORE_KEY = 'airtel-network-upgrade-ni:flow:v1';
 const UI_KEY = 'airtel-network-upgrade-ni:ui:v1';
+/** Build stamp of the published page ('' for the repository / local copy). */
+function buildStamp() { const m = document.getElementById('buildStamp'); return (m && m.content) || ''; }
 /** The flow snapshot baked into the published page (null when the slot is empty). */
 function embeddedSnapshot() {
   try {
@@ -1576,6 +1579,7 @@ function renderHeader() {
   renderOverviewHead();
   const s = doc.settings, n = stageCount(), cur = activeIds().map(byId).filter(Boolean);
   $('#titleText').textContent = s.title || 'Untitled';
+  $('#titleText').title = buildStamp() ? 'Build ' + buildStamp() : '';
   document.title = s.title || 'Process';
   $('#subText').textContent = ui.mode === 'edit' ? 'Configure · changes save automatically' : 'Process walkthrough';
   const curName = cur.length > 1 ? cur.map(b => b.heading).join('  ∥  ') : cur[0] ? cur[0].heading : '';
@@ -2799,6 +2803,9 @@ function settingsInspector() {
     <div class="row" style="margin-bottom:8px"><button class="btn grow" data-act="export">${icon('download', 14)}Export JSON</button><button class="btn grow" data-act="import">${icon('upload', 14)}Import JSON</button></div>
     <button class="btn wide danger" data-act="reset">${icon('reset', 14)}Reset to sample</button>
     <p class="hint" style="margin-top:10px">Everything autosaves in this browser. Export a JSON backup before presenting on another machine.</p>
+  </div>
+  <div class="sec"><div class="sec-h"><h4>Version</h4></div>
+    <p class="hint" style="margin:0">Build <b style="color:var(--text-2)">${esc(buildStamp() || 'local copy')}</b>. If another browser shows an older build, reload it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.</p>
   </div>
   <div class="sec"><div class="sec-h"><h4>Shortcuts</h4></div><div class="kbd-list">
     <span><kbd>E</kbd></span><span>Present / Configure</span>

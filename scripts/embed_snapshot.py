@@ -20,5 +20,12 @@ payload = payload.replace('<', '\\u003c')            # never closes the <script>
 page = open(os.path.join(ROOT, 'network-upgrade-ni.html'), encoding='utf-8').read()
 slot = '<script type="application/json" id="flowSnapshot"></script>'
 assert page.count(slot) == 1, 'snapshot slot not found'
-open(out, 'w', encoding='utf-8').write(page.replace(slot, f'<script type="application/json" id="flowSnapshot">{payload}</script>'))
-print(f'embedded snapshot {snap_id} ({len(payload) // 1024} KB) into {out}')
+page = page.replace(slot, f'<script type="application/json" id="flowSnapshot">{payload}</script>')
+# build stamp: when it was built + which flow it carries (shown in Settings → Version and on hover of the title)
+import datetime
+stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y %H:%M UTC') + ' · ' + snap_id[:8]
+meta = '<meta name="build" id="buildStamp" content="">'
+assert page.count(meta) == 1, 'build stamp slot not found'
+page = page.replace(meta, f'<meta name="build" id="buildStamp" content="{stamp}">')
+open(out, 'w', encoding='utf-8').write(page)
+print(f'embedded snapshot {snap_id} ({len(payload) // 1024} KB), build "{stamp}" into {out}')
