@@ -434,6 +434,16 @@ body.read-only #modeSeg, body.read-only .top-right > kbd, body.read-only .key-hi
 .dialog-wrap{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
 .dialog-wrap.open{display:flex;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
+.login{width:380px;text-align:left}
+.login-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  color:var(--red-glow);background:rgba(228,0,0,.12);border:1px solid rgba(228,0,0,.4)}
+.login p{margin-bottom:16px}
+.login-err{min-height:18px;font-size:12.5px;color:var(--red-glow);margin-top:-2px}
+.login .row{margin-top:10px}
+.login.shake{animation:shake .4s var(--ease)}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.cfg-lock{display:none!important}
+body.cfg-locked .cfg-lock{display:inline-flex!important;color:var(--text-4)}
 .dialog{width:420px;max-width:calc(100% - 40px);border-radius:16px;background:#121212;border:1px solid #2a2a2a;padding:22px;box-shadow:0 30px 80px -20px #000;animation:pop .25s var(--ease)}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(6px)}}
 .dialog h3{font-size:16px;font-weight:650;margin-bottom:8px}
@@ -661,7 +671,7 @@ body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{d
     <div class="counter" id="counter"></div>
     <div class="seg" id="modeSeg" role="tablist" aria-label="Mode">
       <button data-mode="present" class="on" title="Present mode (E)"><span data-ic="play" data-s="13"></span>Present</button>
-      <button data-mode="edit" title="Configure mode (E)"><span data-ic="pencil" data-s="13"></span>Configure</button>
+      <button data-mode="edit" title="Configure mode (E) · login required"><span class="cfg-lock"><span data-ic="lock" data-s="12"></span></span><span data-ic="pencil" data-s="13"></span>Configure</button>
     </div>
     <kbd title="Toggle mode">E</kbd>
   </div>
@@ -772,6 +782,17 @@ body.view-landing .dock,body.view-landing .choices,body.view-landing .key-hint{d
 <!-- overlays -->
 <div class="lightbox" id="lightbox"><button class="btn icon" data-act="close-lb"><span data-ic="x"></span></button><img alt=""><div class="cap"></div></div>
 <div class="dialog-wrap" id="dialogWrap"><div class="dialog" id="dialog"></div></div>
+<div class="dialog-wrap" id="loginWrap" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="dialog login" id="loginForm" autocomplete="off" novalidate>
+    <div class="login-ic"><span data-ic="lock" data-s="22"></span></div>
+    <h3 id="loginTitle">Configure access</h3>
+    <p>Sign in to edit the flow. Presenting does not need a login.</p>
+    <label class="field"><span>Email</span><input class="inp" id="loginEmail" name="email" autocomplete="username" spellcheck="false"></label>
+    <label class="field"><span>Password</span><input class="inp" id="loginPass" name="password" type="password" autocomplete="current-password"></label>
+    <div class="login-err" id="loginErr" aria-live="assertive"></div>
+    <div class="row"><button type="button" class="btn" data-login="cancel">Cancel</button><button type="submit" class="btn primary">Unlock Configure</button></div>
+  </form>
+</div>
 <div class="toasts" id="toasts"></div>
 <input type="file" id="fileInput" hidden>
 
@@ -846,6 +867,7 @@ const ICONS = {
   eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>',
   arrowR: '<path d="M4 12h15M13.5 6l6 6-6 6"/>',
   swap: '<path d="M7 4 3.5 7.5 7 11M3.5 7.5h14M17 13l3.5 3.5L17 20M20.5 16.5h-14"/>',
+  lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/>',
   checkBold: '<path d="m5.5 12.5 4.2 4.2L18.5 7.8"/>',
   hash: '<path d="M5 9h14M4 15h14M10.5 3.5 8.5 20.5M15.5 3.5l-2 17"/>',
   home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
@@ -2372,6 +2394,7 @@ function previewSection(id) {
 function setMode(m) {
   if (m === ui.mode) return;
   if (m === 'edit' && document.body.classList.contains('read-only')) { toast('You have view-only access to this flow'); return; }
+  if (m === 'edit' && !cfgUnlocked()) { openLogin(() => setMode('edit')); return; }
   ui.mode = m; ui.overview = false; exitShowcase();
   document.body.classList.toggle('mode-present', m === 'present');
   document.body.classList.toggle('mode-edit', m === 'edit');
@@ -2395,7 +2418,38 @@ function setMode(m) {
   });
   renderHeader(); renderLogo(); saveUi();
 }
-$('#modeSeg').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; if (b.dataset.mode === 'present') presentNow(); else setMode('edit'); });
+/* ---- Configure login (hard-coded, browser-only: a convenience lock, not real security) ---- */
+const CFG_KEY = 'airtel-ni:cfg-unlocked';
+const CFG_USER = '123', CFG_PASS = '123';
+function cfgUnlocked() { try { return sessionStorage.getItem(CFG_KEY) === '1'; } catch (e) { return false; } }
+function setCfgUnlocked(on) {
+  try { on ? sessionStorage.setItem(CFG_KEY, '1') : sessionStorage.removeItem(CFG_KEY); } catch (e) { /* ignore */ }
+  document.body.classList.toggle('cfg-locked', !on);
+}
+let loginThen = null;
+function openLogin(then) {
+  loginThen = then || null;
+  $('#loginErr').textContent = ''; $('#loginPass').value = '';
+  $('#loginWrap').classList.add('open');
+  setTimeout(() => $('#loginEmail').focus(), 30);
+}
+function closeLogin() { $('#loginWrap').classList.remove('open'); loginThen = null; }
+$('#loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('#loginEmail').value.trim() === CFG_USER && $('#loginPass').value === CFG_PASS) {
+    const then = loginThen; closeLogin(); setCfgUnlocked(true); toast('Configure unlocked');
+    if (then) then();
+  } else {
+    $('#loginErr').textContent = 'Incorrect email or password.';
+    const f = $('#loginForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    $('#loginPass').select();
+  }
+});
+$('#loginWrap').addEventListener('click', e => { if (e.target.closest('[data-login="cancel"]') || e.target.id === 'loginWrap') closeLogin(); });
+/** Every way into Configure goes through here. */
+function requestEdit() { if (cfgUnlocked()) setMode('edit'); else openLogin(() => setMode('edit')); }
+function lockConfigure() { setCfgUnlocked(false); if (ui.mode === 'edit') presentNow(); toast('Configure locked'); }
+$('#modeSeg').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; if (b.dataset.mode === 'present') presentNow(); else requestEdit(); });
 $('#logoSlot').addEventListener('click', () => { if (ui.mode === 'edit') uploadLogo(); else if (!onLanding()) showLanding(); });
 
 function select(type, id) {
@@ -2824,6 +2878,9 @@ function settingsInspector() {
     <button class="btn wide danger" data-act="reset">${icon('reset', 14)}Reset to sample</button>
     <p class="hint" style="margin-top:10px">Everything autosaves in this browser. Export a JSON backup before presenting on another machine.</p>
   </div>
+  <div class="sec"><div class="sec-h"><h4>Access</h4><span class="sp"></span><button class="btn xs" data-act="cfg-lock">${icon('lock', 13)}Lock Configure</button></div>
+    <p class="hint" style="margin:0">Configure asks for the login again after locking or in a new browser session. Presenting never needs it.</p>
+  </div>
   <div class="sec"><div class="sec-h"><h4>Version</h4></div>
     <p class="hint" style="margin:0">Build <b style="color:var(--text-2)">${esc(buildStamp() || 'local copy')}</b>. If another browser shows an older build, reload it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.</p>
   </div>
@@ -2945,6 +3002,7 @@ insp.addEventListener('click', async e => {
   const ordEl = el.closest('.order-item'), oid = ordEl?.dataset.id;
   switch (act) {
     case 'add-block': return addBlock();
+    case 'cfg-lock': return lockConfigure();
     case 'land-toggle': curPage().enabled = !curPage().enabled; return changed('land', { inspector: true });
     case 'page-edit': ui.pageEdit = ['ending', 'overview'].includes(v) ? v : 'landing'; landingSig = ''; renderInspector(); syncLanding(); if (ui.pageEdit === 'overview') fitAll(); return;
     case 'goto-overview': ui.tab = 'landing'; ui.pageEdit = 'overview'; landingSig = ''; renderInspector(); syncLanding(); return fitAll();
@@ -3058,10 +3116,11 @@ function toast(msg, err = false) {
 
 document.addEventListener('keydown', e => {
   const typing = isTyping(e.target), mod = e.ctrlKey || e.metaKey, k = e.key;
+  if ($('#loginWrap').classList.contains('open')) { if (k === 'Escape') { e.preventDefault(); closeLogin(); } return; }   // Enter submits the form
   if ($('#dialogWrap').classList.contains('open')) { if (k === 'Escape') closeDialog(false); if (k === 'Enter') { e.preventDefault(); closeDialog(true); } return; }
   if ($('#lightbox').classList.contains('open')) { if (k === 'Escape' || k === ' ' || k === 'Enter') { e.preventDefault(); closeLightbox(); } return; }
   if (typing) { if (k === 'Escape') e.target.blur(); return; }
-  if (!mod && !e.altKey && (k === 'e' || k === 'E') && !document.body.classList.contains('read-only')) { e.preventDefault(); if (ui.mode === 'present') setMode('edit'); else presentNow(); return; }
+  if (!mod && !e.altKey && (k === 'e' || k === 'E') && !document.body.classList.contains('read-only')) { e.preventDefault(); if (ui.mode === 'present') requestEdit(); else presentNow(); return; }
 
   if (ui.mode === 'present') {
     $('#keyHint').classList.add('gone');
@@ -3142,7 +3201,8 @@ window.addEventListener('resize', debounce(() => { syncPanelWidth(); if (ui.mode
   History.init();
   renderAll(); applyCam();
   const startMode = saved.mode === 'edit' ? 'edit' : 'present';
-  if (startMode === 'edit') { ui.mode = 'present'; fitAll(true); setMode('edit'); }
+  setCfgUnlocked(cfgUnlocked());
+  if (startMode === 'edit' && cfgUnlocked()) { ui.mode = 'present'; fitAll(true); setMode('edit'); }
   else if (onLanding()) { focusActive(true); renderPresentUi(); }
   else {
     const ps = panelBlocks();
